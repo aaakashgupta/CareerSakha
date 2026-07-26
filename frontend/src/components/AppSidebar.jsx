@@ -1,5 +1,14 @@
 import React from "react";
-import { LayoutDashboard, PlusCircle, Settings, HelpCircle } from "lucide-react";
+import {
+  LayoutDashboard,
+  BarChart3,
+  Building2,
+  Map,
+  Mic,
+  FileText,
+  BookOpen,
+  Settings,
+} from "lucide-react";
 import { Link } from "react-router"; // React Router v7 ke liye
 import {
   Sidebar,
@@ -14,10 +23,46 @@ import {
 
 // Menu items ki list
 const menuItems = [
-  { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
-  { title: "Add Quiz", url: "/admin/add-quiz", icon: PlusCircle },
-  { title: "Settings", url: "/admin/settings", icon: Settings },
-  { title: "Help", url: "/admin/help", icon: HelpCircle },
+  {
+    title: "Dashboard",
+    url: "/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    title: "Career Assessment",
+    url: "/dashboard/career-assessment",
+    icon: BarChart3,
+  },
+  {
+    title: "Company Hub",
+    url: "/dashboard/company-hub",
+    icon: Building2,
+  },
+  {
+    title: "Learning Roadmap",
+    url: "/dashboard/roadmap",
+    icon: Map,
+  },
+  {
+    title: "Mock Interview",
+    url: "/dashboard/mock-interview",
+    icon: Mic,
+  },
+  {
+    title: "Resume Analyzer",
+    url: "/dashboard/resume-analyzer",
+    icon: FileText,
+  },
+  {
+    title: "Resources",
+    url: "/dashboard/resources",
+    icon: BookOpen,
+  },
+  {
+    title: "Settings",
+    url: "/dashboard/settings",
+    icon: Settings,
+  },
 ];
 
 export function AppSidebar() {
@@ -27,7 +72,7 @@ export function AppSidebar() {
         <SidebarGroup>
           {/* Sidebar Ka Title */}
           <SidebarGroupLabel className="text-lg font-bold text-primary px-2 mb-4">
-            Quizify Admin
+            CareerSakha
           </SidebarGroupLabel>
           
           <SidebarGroupContent>

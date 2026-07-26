@@ -33,8 +33,7 @@ import {
 
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { Outlet, useNavigate, useLocation } from "react-router";
-
+import { Outlet, useNavigate, useLocation } from "react-router-dom";
 const menuItems = [
   {
     title: "Home",
@@ -46,6 +45,11 @@ const menuItems = [
     icon: LayoutDashboard,
     link: "/dashboard",
   },
+  {
+  title: "Resume Builder",
+  icon: FileText,
+  link: "/dashboard/resume-builder",
+},
   {
     title: "New Feed",
     icon: BookDashed,

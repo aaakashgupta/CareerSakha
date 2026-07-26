@@ -1,7 +1,8 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Button } from "../ui/button";
 import { useTheme } from "next-themes";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { Sun, Moon, GraduationCap } from "lucide-react";
 import { useAuthContext } from "../../context/AuthContext";
 function MyNavbar() {
