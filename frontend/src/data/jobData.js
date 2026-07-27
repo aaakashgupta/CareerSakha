@@ -1,0 +1,323 @@
+const jobsData = [
+  {
+    id: 1,
+    company: "Google",
+    role: "Frontend Developer",
+    location: "Bengaluru",
+    salary: "₹18 LPA",
+    experience: "Fresher",
+    type: "Full Time",
+    skills: ["React", "JavaScript", "Tailwind CSS"],
+    logo: "https://logo.clearbit.com/google.com",
+    featured: true,
+    applyLink: "https://careers.google.com/",
+    description:
+      "Google is looking for a passionate Frontend Developer to build scalable and user-friendly web applications using modern technologies.",
+    responsibilities: [
+      "Develop responsive web applications",
+      "Collaborate with UI/UX designers",
+      "Write clean and maintainable code",
+    ],
+    requirements: [
+      "Strong knowledge of React.js",
+      "JavaScript & ES6",
+      "Git & GitHub",
+    ],
+    benefits: [
+      "Health Insurance",
+      "Flexible Working Hours",
+      "Learning Budget",
+      "Remote Work Option",
+    ],
+  },
+
+  {
+    id: 2,
+    company: "Microsoft",
+    role: "MERN Stack Developer",
+    location: "Hyderabad",
+    salary: "₹20 LPA",
+    experience: "0-1 Years",
+    type: "Full Time",
+    skills: ["MongoDB", "Express", "React", "Node.js"],
+    logo: "https://logo.clearbit.com/microsoft.com",
+    featured: true,
+    applyLink: "https://careers.microsoft.com/",
+    description:
+      "Join Microsoft to develop enterprise-grade MERN applications for global customers.",
+    responsibilities: [
+      "Build REST APIs",
+      "Develop React frontend",
+      "Optimize application performance",
+    ],
+    requirements: [
+      "MERN Stack Knowledge",
+      "Node.js & Express",
+      "MongoDB",
+    ],
+    benefits: [
+      "Medical Insurance",
+      "Annual Bonus",
+      "Hybrid Work",
+      "Free Learning Resources",
+    ],
+  },
+
+  {
+    id: 3,
+    company: "Amazon",
+    role: "Software Development Engineer",
+    location: "Bengaluru",
+    salary: "₹24 LPA",
+    experience: "1-3 Years",
+    type: "Full Time",
+    skills: ["JavaScript", "Node.js", "AWS"],
+    logo: "https://logo.clearbit.com/amazon.com",
+    featured: true,
+    applyLink: "https://www.amazon.jobs/",
+    description:
+      "Amazon is hiring engineers to build highly scalable cloud-based applications.",
+    responsibilities: [
+      "Develop scalable software",
+      "Write production-ready code",
+      "Participate in code reviews",
+    ],
+    requirements: [
+      "JavaScript",
+      "AWS Basics",
+      "Problem Solving",
+    ],
+    benefits: [
+      "Health Insurance",
+      "Stock Options",
+      "Paid Leaves",
+      "Career Growth",
+    ],
+  },
+
+  {
+    id: 4,
+    company: "Adobe",
+    role: "React Developer",
+    location: "Noida",
+    salary: "₹16 LPA",
+    experience: "Fresher",
+    type: "Hybrid",
+    skills: ["React", "Redux", "TypeScript"],
+    logo: "https://logo.clearbit.com/adobe.com",
+    featured: false,
+    applyLink: "https://careers.adobe.com/",
+    description:
+      "Adobe is looking for a React Developer to create engaging digital experiences.",
+    responsibilities: [
+      "Develop React components",
+      "Maintain UI consistency",
+      "Collaborate with backend team",
+    ],
+    requirements: [
+      "React",
+      "Redux",
+      "TypeScript Basics",
+    ],
+    benefits: [
+      "Hybrid Work",
+      "Health Insurance",
+      "Annual Bonus",
+      "Training Programs",
+    ],
+  },
+
+  {
+    id: 5,
+    company: "Flipkart",
+    role: "Frontend Engineer",
+    location: "Bengaluru",
+    salary: "₹15 LPA",
+    experience: "0-1 Years",
+    type: "Full Time",
+    skills: ["React", "HTML", "CSS"],
+    logo: "https://logo.clearbit.com/flipkart.com",
+    featured: false,
+    applyLink: "https://www.flipkartcareers.com/",
+    description:
+      "Build fast and modern e-commerce interfaces for millions of users.",
+    responsibilities: [
+      "Create reusable UI components",
+      "Improve website performance",
+      "Fix frontend bugs",
+    ],
+    requirements: [
+      "React",
+      "HTML",
+      "CSS",
+    ],
+    benefits: [
+      "Health Insurance",
+      "Flexible Hours",
+      "Performance Bonus",
+      "Learning Sessions",
+    ],
+  },
+
+  {
+    id: 6,
+    company: "Infosys",
+    role: "Web Developer",
+    location: "Pune",
+    salary: "₹7 LPA",
+    experience: "Fresher",
+    type: "Full Time",
+    skills: ["JavaScript", "React", "Node.js"],
+    logo: "https://logo.clearbit.com/infosys.com",
+    featured: false,
+    applyLink: "https://career.infosys.com/",
+    description:
+      "Infosys is hiring Web Developers to work on enterprise web applications.",
+    responsibilities: [
+      "Develop web applications",
+      "Debug software issues",
+      "Write optimized code",
+    ],
+    requirements: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+    ],
+    benefits: [
+      "Medical Insurance",
+      "Paid Leaves",
+      "Training Programs",
+      "Certification Support",
+    ],
+  },
+
+  {
+    id: 7,
+    company: "TCS",
+    role: "MERN Developer",
+    location: "Noida",
+    salary: "₹6.5 LPA",
+    experience: "Fresher",
+    type: "Full Time",
+    skills: ["MongoDB", "Express", "React", "Node.js"],
+    logo: "https://logo.clearbit.com/tcs.com",
+    featured: false,
+    applyLink: "https://www.tcs.com/careers",
+    description:
+      "Join TCS to develop scalable full-stack web applications using MERN.",
+    responsibilities: [
+      "Develop APIs",
+      "Integrate frontend and backend",
+      "Write clean code",
+    ],
+    requirements: [
+      "React",
+      "Node.js",
+      "MongoDB",
+    ],
+    benefits: [
+      "Medical Insurance",
+      "Flexible Hours",
+      "Career Growth",
+      "Training",
+    ],
+  },
+
+  {
+    id: 8,
+    company: "Accenture",
+    role: "Frontend Engineer",
+    location: "Hyderabad",
+    salary: "₹8 LPA",
+    experience: "0-1 Years",
+    type: "Hybrid",
+    skills: ["React", "JavaScript", "Tailwind CSS"],
+    logo: "https://logo.clearbit.com/accenture.com",
+    featured: false,
+    applyLink: "https://www.accenture.com/in-en/careers",
+    description:
+      "Accenture is hiring Frontend Engineers for modern web solutions.",
+    responsibilities: [
+      "Build React interfaces",
+      "Optimize UI performance",
+      "Collaborate with teams",
+    ],
+    requirements: [
+      "React",
+      "Tailwind CSS",
+      "JavaScript",
+    ],
+    benefits: [
+      "Hybrid Work",
+      "Insurance",
+      "Training",
+      "Annual Bonus",
+    ],
+  },
+
+  {
+    id: 9,
+    company: "Oracle",
+    role: "Full Stack Developer",
+    location: "Bengaluru",
+    salary: "₹14 LPA",
+    experience: "1-3 Years",
+    type: "Full Time",
+    skills: ["React", "Node.js", "MongoDB"],
+    logo: "https://logo.clearbit.com/oracle.com",
+    featured: false,
+    applyLink: "https://www.oracle.com/careers/",
+    description:
+      "Oracle is hiring Full Stack Developers for cloud-based enterprise software.",
+    responsibilities: [
+      "Develop full-stack applications",
+      "Maintain databases",
+      "Deploy web applications",
+    ],
+    requirements: [
+      "React",
+      "Node.js",
+      "MongoDB",
+    ],
+    benefits: [
+      "Health Insurance",
+      "Paid Vacation",
+      "Annual Bonus",
+      "Learning Budget",
+    ],
+  },
+
+  {
+    id: 10,
+    company: "Deloitte",
+    role: "Associate Software Engineer",
+    location: "Hyderabad",
+    salary: "₹9 LPA",
+    experience: "Fresher",
+    type: "Full Time",
+    skills: ["JavaScript", "React", "Git"],
+    logo: "https://logo.clearbit.com/deloitte.com",
+    featured: false,
+    applyLink: "https://www2.deloitte.com/careers",
+    description:
+      "Deloitte is looking for Associate Software Engineers to build enterprise software solutions.",
+    responsibilities: [
+      "Develop business applications",
+      "Write efficient code",
+      "Participate in Agile development",
+    ],
+    requirements: [
+      "JavaScript",
+      "React",
+      "Git",
+    ],
+    benefits: [
+      "Health Insurance",
+      "Flexible Hours",
+      "Certification Support",
+      "Career Growth",
+    ],
+  },
+];
+
+export default jobsData;

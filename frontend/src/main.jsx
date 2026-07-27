@@ -20,9 +20,14 @@ import DashboardHome from "./pages/Protected/DashboardHome.jsx";
 
 // Protected Pages
 import ProfilePage from "./pages/Protected/ProfilePage.jsx";
+import JobsPage from "./pages/Protected/JobsPage.jsx";
+import InternshipsPage from "./pages/Protected/InternshipsPage.jsx";
+import HackathonsPage from "./pages/Protected/HackathonsPage.jsx";
+import QuizPage from "./pages/Protected/QuizPage.jsx";
 import CareerAssessmentPage from "./pages/Protected/CareerAssessmentPage.jsx";
 import LearningRoadmapPage from "./pages/Protected/LearningRoadmapPage.jsx";
 import ResumeAnalyzerPage from "./pages/Protected/ResumeAnalyzerPage.jsx";
+import ResumeBuilder from "./pages/resume/ResumeBuilder.jsx";
 
 import MockInterviewPage from "./pages/Protected/MockInterviewPage.jsx";
 import InterviewSessionPage from "./pages/Protected/InterviewSessionPage.jsx";
@@ -31,13 +36,6 @@ import InterviewResultPage from "./pages/Protected/InterviewResultPage.jsx";
 import CompanyHub from "./pages/Protected/CompanyHub.jsx";
 import CompanyDetailsPage from "./pages/Protected/CompanyDetailsPage.jsx";
 
-import ResumeBuilder from "./pages/resume/ResumeBuilder.jsx";
-
-// Empty Pages
-import JobsPage from "./pages/Protected/JobsPage.jsx";
-import InternshipsPage from "./pages/Protected/InternshipsPage.jsx";
-import HackathonsPage from "./pages/Protected/HackathonsPage.jsx";
-import QuizPage from "./pages/Protected/QuizPage.jsx";
 import NotificationsPage from "./pages/Protected/NotificationsPage.jsx";
 import SettingsPage from "./pages/Protected/SettingsPage.jsx";
 
@@ -55,7 +53,7 @@ createRoot(document.getElementById("root")).render(
             <Route path="signup" element={<SignupPage />} />
             <Route path="features" element={<FeaturesPage />} />
           </Route>
-
+          <Route path="hackathons" element={<HackathonsPage />} />
           {/* Dashboard Routes */}
           <Route path="/dashboard" element={<DashboardPage />}>
             <Route index element={<DashboardHome />} />
@@ -70,11 +68,17 @@ createRoot(document.getElementById("root")).render(
               path="career-assessment"
               element={<CareerAssessmentPage />}
             />
-            <Route path="roadmap" element={<LearningRoadmapPage />} />
+
+            <Route
+              path="roadmap"
+              element={<LearningRoadmapPage />}
+            />
+
             <Route
               path="resume-analyzer"
               element={<ResumeAnalyzerPage />}
             />
+
             <Route
               path="resume-builder"
               element={<ResumeBuilder />}
@@ -84,16 +88,19 @@ createRoot(document.getElementById("root")).render(
               path="mock-interview"
               element={<MockInterviewPage />}
             />
+
             <Route
               path="mock-interview/session"
               element={<InterviewSessionPage />}
             />
+
             <Route
               path="mock-interview/result"
               element={<InterviewResultPage />}
             />
 
             <Route path="companies" element={<CompanyHub />} />
+
             <Route
               path="company/:companyName"
               element={<CompanyDetailsPage />}
@@ -103,7 +110,11 @@ createRoot(document.getElementById("root")).render(
               path="notifications"
               element={<NotificationsPage />}
             />
-            <Route path="settings" element={<SettingsPage />} />
+
+            <Route
+              path="settings"
+              element={<SettingsPage />}
+            />
           </Route>
 
           {/* 404 */}
