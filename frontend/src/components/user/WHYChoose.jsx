@@ -1,122 +1,530 @@
-import { CheckCircle, TrendingUp, Zap, Award } from "lucide-react";
+import {
+  CheckCircle2,
+  Target,
+  TrendingUp,
+  Sparkles,
+  ShieldCheck,
+  Users,
+  ArrowRight,
+} from "lucide-react";
+
 import { Badge } from "../ui/badge";
+
+import { Button } from "../ui/button";
+
 import { motion } from "framer-motion";
+
+import { Link } from "react-router-dom";
+
+
+// =====================================================
+// WHY CAREERSAKHA
+// =====================================================
 
 const points = [
   {
-    title: "AI-generated quality questions",
-    desc: "Every question is crafted and reviewed by AI to ensure clarity, accuracy, and relevance.",
+    title: "Personalized Career Guidance",
+    desc:
+      "CareerSakha understands your skills, interests and goals to help you choose a career direction that fits you.",
   },
+
   {
-    title: "Adaptive difficulty system",
-    desc: "The quiz engine learns from your answers and adjusts difficulty in real time.",
+    title: "AI-Powered Career Preparation",
+    desc:
+      "Use AI-powered assessments, resume analysis and mock interviews to prepare smarter for your career.",
   },
+
   {
-    title: "Detailed performance reports",
-    desc: "Get topic-wise breakdowns, accuracy rates, and time-spent analytics after every session.",
+    title: "Opportunities That Match You",
+    desc:
+      "Discover jobs, internships and hackathons based on your skills, interests and career goals.",
   },
+
   {
-    title: "Learn faster with smart analytics",
-    desc: "Identify your weak areas instantly and focus your study time where it matters most.",
+    title: "One Platform for Your Career",
+    desc:
+      "From building your profile and resume to learning new skills and preparing for interviews — everything stays connected.",
   },
 ];
+
+
+// =====================================================
+// HIGHLIGHTS
+// =====================================================
 
 const highlights = [
-  { icon: Zap, value: "3x", label: "Faster Retention" },
-  { icon: TrendingUp, value: "85%", label: "Avg. Score Improvement" },
-  { icon: Award, value: "#1", label: "AI Quiz Platform" },
+  {
+    icon: Target,
+    value: "360°",
+    label: "Career Support",
+  },
+
+  {
+    icon: TrendingUp,
+    value: "AI",
+    label: "Personalized Guidance",
+  },
+
+  {
+    icon: Users,
+    value: "All-in-One",
+    label: "Career Platform",
+  },
 ];
 
-export default function WhyChoose() {
-  return (
-    <section className="bg-muted/50 border-y py-24">
-      <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
 
-          {/* Left — content */}
+// =====================================================
+// COMPONENT
+// =====================================================
+
+export default function WhyChoose() {
+
+  return (
+
+    <section className="relative overflow-hidden border-y bg-muted/40 py-24 md:py-28">
+
+
+      {/* =================================================
+          BACKGROUND
+      ================================================= */}
+
+      <div className="pointer-events-none absolute inset-0">
+
+        <div className="absolute left-[-150px] top-1/2 h-[400px] w-[400px] -translate-y-1/2 rounded-full bg-primary/5 blur-3xl" />
+
+        <div className="absolute right-[-150px] top-1/4 h-[350px] w-[350px] rounded-full bg-blue-500/5 blur-3xl" />
+
+      </div>
+
+
+      <div className="container relative mx-auto px-6">
+
+
+        <div className="grid items-center gap-16 lg:grid-cols-2">
+
+
+          {/* =================================================
+              LEFT CONTENT
+          ================================================= */}
+
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            initial={{
+              opacity: 0,
+              x: -35,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 0.6,
+            }}
           >
-            <Badge variant="outline" className="mb-4 text-primary border-primary/30 bg-primary/5">
-              Why Quizify
+
+            {/* BADGE */}
+
+            <Badge
+              variant="outline"
+              className="mb-5 gap-2 rounded-full border-primary/30 bg-primary/5 px-4 py-2 text-primary"
+            >
+
+              <Sparkles size={14} />
+
+              Why CareerSakha?
+
             </Badge>
-            <h2 className="text-4xl font-extrabold tracking-tight leading-tight">
-              Built differently,{" "}
-              <span className="text-primary">designed to work</span>
+
+
+            {/* HEADING */}
+
+            <h2 className="max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+
+              Your career journey,
+
+              <span className="block text-primary">
+                all in one place.
+              </span>
+
             </h2>
-            <p className="mt-4 text-muted-foreground text-lg leading-relaxed">
-              Unlike static quiz tools, Quizify adapts to you — combining AI, analytics,
-              and smart pacing so every study session counts.
+
+
+            {/* DESCRIPTION */}
+
+            <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
+
+              CareerSakha is designed to help students move
+              from confusion to clarity, preparation to
+              confidence, and learning to real opportunities.
+
             </p>
 
-            <div className="mt-8 space-y-5">
-              {points.map((p, i) => (
-                <motion.div
-                  key={p.title}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="flex gap-4"
+
+            {/* =================================================
+                POINTS
+            ================================================= */}
+
+            <div className="mt-9 space-y-6">
+
+              {points.map(
+                (point, index) => (
+
+                  <motion.div
+                    key={point.title}
+                    initial={{
+                      opacity: 0,
+                      x: -20,
+                    }}
+                    whileInView={{
+                      opacity: 1,
+                      x: 0,
+                    }}
+                    viewport={{
+                      once: true,
+                    }}
+                    transition={{
+                      delay:
+                        index * 0.08,
+                      duration: 0.45,
+                    }}
+                    className="flex gap-4"
+                  >
+
+                    <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10">
+
+                      <CheckCircle2
+                        size={17}
+                        className="text-primary"
+                      />
+
+                    </div>
+
+
+                    <div>
+
+                      <h3 className="font-semibold text-foreground">
+
+                        {point.title}
+
+                      </h3>
+
+
+                      <p className="mt-1 text-sm leading-6 text-muted-foreground">
+
+                        {point.desc}
+
+                      </p>
+
+                    </div>
+
+                  </motion.div>
+
+                )
+              )}
+
+            </div>
+
+
+            {/* CTA */}
+
+            <div className="mt-9">
+
+              <Link to="/signup">
+
+                <Button
+                  size="lg"
+                  className="gap-2 rounded-xl px-6"
                 >
-                  <CheckCircle className="text-primary mt-0.5 shrink-0" size={20} />
-                  <div>
-                    <p className="font-semibold">{p.title}</p>
-                    <p className="text-sm text-muted-foreground mt-0.5">{p.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
+
+                  Start Your Career Journey
+
+                  <ArrowRight size={17} />
+
+                </Button>
+
+              </Link>
+
             </div>
+
           </motion.div>
 
-          {/* Right — highlight stats */}
+
+          {/* =================================================
+              RIGHT SIDE
+          ================================================= */}
+
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6"
+            initial={{
+              opacity: 0,
+              x: 35,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 0.6,
+            }}
+            className="space-y-5"
           >
-            {highlights.map(({ icon: Icon, value, label }, i) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12 }}
-                className="flex items-center gap-6 rounded-2xl border bg-card p-6 shadow-sm hover:shadow-md hover:border-primary/30 transition-all"
-              >
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Icon size={26} className="text-primary" />
-                </div>
-                <div>
-                  <div className="text-4xl font-extrabold text-primary">{value}</div>
-                  <div className="text-muted-foreground text-sm mt-0.5">{label}</div>
-                </div>
-              </motion.div>
-            ))}
 
-            <div className="rounded-2xl border bg-card p-6 shadow-sm">
-              <p className="text-sm text-muted-foreground leading-relaxed italic">
-                "Quizify helped me go from failing my ML course to acing it in just 3 weeks.
-                The AI explanations after each question are a game changer."
-              </p>
-              <div className="mt-3 flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">
-                  AR
-                </div>
+
+            {/* =================================================
+                MAIN CARD
+            ================================================= */}
+
+            <div className="relative overflow-hidden rounded-3xl border bg-card p-7 shadow-xl">
+
+              {/* TOP */}
+
+              <div className="flex items-start justify-between">
+
                 <div>
-                  <p className="text-sm font-semibold">Aditya R.</p>
-                  <p className="text-xs text-muted-foreground">CS Student, IIT Delhi</p>
+
+                  <div className="text-sm font-medium text-muted-foreground">
+                    Your CareerSakha Journey
+                  </div>
+
+                  <h3 className="mt-1 text-2xl font-bold">
+                    From Learning to Landing
+                  </h3>
+
                 </div>
+
+
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
+
+                  <Target
+                    size={22}
+                    className="text-primary"
+                  />
+
+                </div>
+
               </div>
+
+
+              {/* JOURNEY */}
+
+              <div className="mt-8 space-y-4">
+
+                {/* STEP 1 */}
+
+                <JourneyStep
+                  number="01"
+                  title="Discover"
+                  description="Understand your strengths and career direction."
+                  active
+                />
+
+
+                {/* LINE */}
+
+                <div className="ml-5 h-4 border-l-2 border-dashed border-primary/20" />
+
+
+                {/* STEP 2 */}
+
+                <JourneyStep
+                  number="02"
+                  title="Prepare"
+                  description="Build your resume, skills and interview confidence."
+                  active
+                />
+
+
+                <div className="ml-5 h-4 border-l-2 border-dashed border-primary/20" />
+
+
+                {/* STEP 3 */}
+
+                <JourneyStep
+                  number="03"
+                  title="Practice"
+                  description="Use AI mock interviews and personalized preparation."
+                  active
+                />
+
+
+                <div className="ml-5 h-4 border-l-2 border-dashed border-primary/20" />
+
+
+                {/* STEP 4 */}
+
+                <JourneyStep
+                  number="04"
+                  title="Opportunity"
+                  description="Find jobs, internships and hackathons that match you."
+                  active
+                />
+
+              </div>
+
             </div>
+
+
+            {/* =================================================
+                HIGHLIGHTS
+            ================================================= */}
+
+            <div className="grid grid-cols-3 gap-3">
+
+              {highlights.map(
+                ({
+                  icon: Icon,
+                  value,
+                  label,
+                }) => (
+
+                  <motion.div
+                    key={label}
+                    whileHover={{
+                      y: -4,
+                    }}
+                    className="rounded-2xl border bg-card p-5 text-center shadow-sm transition-shadow hover:shadow-md"
+                  >
+
+                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+
+                      <Icon
+                        size={19}
+                        className="text-primary"
+                      />
+
+                    </div>
+
+
+                    <div className="text-xl font-bold">
+
+                      {value}
+
+                    </div>
+
+
+                    <div className="mt-1 text-[11px] leading-4 text-muted-foreground">
+
+                      {label}
+
+                    </div>
+
+                  </motion.div>
+
+                )
+              )}
+
+            </div>
+
+
+            {/* =================================================
+                TRUST CARD
+            ================================================= */}
+
+            <div className="flex items-center gap-4 rounded-2xl border bg-card p-5 shadow-sm">
+
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10">
+
+                <ShieldCheck
+                  size={22}
+                  className="text-emerald-600"
+                />
+
+              </div>
+
+
+              <div>
+
+                <h3 className="font-semibold">
+                  Built for Students
+                </h3>
+
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+
+                  Keep your career profile, preparation
+                  and opportunities connected in one place.
+
+                </p>
+
+              </div>
+
+            </div>
+
           </motion.div>
+
         </div>
+
       </div>
+
     </section>
+  );
+}
+
+
+// =====================================================
+// JOURNEY STEP
+// =====================================================
+
+function JourneyStep({
+  number,
+  title,
+  description,
+  active,
+}) {
+
+  return (
+
+    <div className="flex items-center gap-4">
+
+      <div
+        className={`
+          flex
+          h-10
+          w-10
+          shrink-0
+          items-center
+          justify-center
+          rounded-full
+          text-xs
+          font-bold
+          ${
+            active
+              ? "bg-primary text-primary-foreground"
+              : "bg-muted text-muted-foreground"
+          }
+        `}
+      >
+
+        {number}
+
+      </div>
+
+
+      <div className="min-w-0">
+
+        <h4 className="font-semibold">
+          {title}
+        </h4>
+
+        <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
+          {description}
+        </p>
+
+      </div>
+
+
+      {active && (
+
+        <CheckCircle2
+          size={18}
+          className="ml-auto shrink-0 text-primary"
+        />
+
+      )}
+
+    </div>
   );
 }

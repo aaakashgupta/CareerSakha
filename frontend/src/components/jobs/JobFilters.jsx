@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -14,12 +15,19 @@ const JobFilters = ({
   experience,
   setExperience,
 }) => {
+  const clearFilters = () => {
+    setLocation("all");
+    setJobType("all");
+    setExperience("all");
+  };
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="flex flex-col gap-4 md:flex-row md:items-center md:flex-wrap">
+      
       {/* Location */}
       <Select value={location} onValueChange={setLocation}>
-        <SelectTrigger className="h-12 rounded-xl">
-          <SelectValue placeholder="Select Location" />
+        <SelectTrigger className="w-full md:w-52 rounded-xl">
+          <SelectValue placeholder="Location" />
         </SelectTrigger>
 
         <SelectContent>
@@ -34,33 +42,49 @@ const JobFilters = ({
 
       {/* Job Type */}
       <Select value={jobType} onValueChange={setJobType}>
-        <SelectTrigger className="h-12 rounded-xl">
+        <SelectTrigger className="w-full md:w-52 rounded-xl">
           <SelectValue placeholder="Job Type" />
         </SelectTrigger>
 
         <SelectContent>
           <SelectItem value="all">All Types</SelectItem>
+
+          {/* Matches jobData.js */}
           <SelectItem value="Full Time">Full Time</SelectItem>
-          <SelectItem value="Internship">Internship</SelectItem>
-          <SelectItem value="Remote">Remote</SelectItem>
           <SelectItem value="Hybrid">Hybrid</SelectItem>
+          <SelectItem value="Internship">Internship</SelectItem>
+          <SelectItem value="Part Time">Part Time</SelectItem>
         </SelectContent>
       </Select>
 
       {/* Experience */}
       <Select value={experience} onValueChange={setExperience}>
-        <SelectTrigger className="h-12 rounded-xl">
+        <SelectTrigger className="w-full md:w-52 rounded-xl">
           <SelectValue placeholder="Experience" />
         </SelectTrigger>
 
         <SelectContent>
           <SelectItem value="all">All Experience</SelectItem>
+
+          {/* Matches jobData.js */}
           <SelectItem value="Fresher">Fresher</SelectItem>
           <SelectItem value="0-1 Years">0-1 Years</SelectItem>
           <SelectItem value="1-3 Years">1-3 Years</SelectItem>
-          <SelectItem value="3+ Years">3+ Years</SelectItem>
+          <SelectItem value="2-4 Years">2-4 Years</SelectItem>
+          <SelectItem value="5+ Years">5+ Years</SelectItem>
         </SelectContent>
       </Select>
+
+      {/* Clear Filters */}
+      <Button
+        type="button"
+        variant="outline"
+        onClick={clearFilters}
+        className="rounded-xl"
+      >
+        Clear Filters
+      </Button>
+
     </div>
   );
 };

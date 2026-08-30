@@ -1,0 +1,1176 @@
+/* =====================================================
+   CAREERSAKHA PROFILE
+===================================================== */
+
+.profile-page {
+  min-height: 100%;
+  background: #f6f8fb;
+  color: #263238;
+}
+
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+
+.profile-topbar {
+  height: 76px;
+  background: #ffffff;
+  border-bottom: 1px solid #e6e9ee;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 28px;
+}
+
+.profile-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.profile-title-icon {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: #e8f5ee;
+  color: #08a95b;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-title h1 {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.profile-title p {
+  margin: 2px 0 0;
+
+  color: #7b858f;
+  font-size: 13px;
+}
+
+.profile-top-actions {
+  display: flex;
+  gap: 18px;
+}
+
+.profile-top-actions button,
+.content-icons button {
+  border: none;
+  background: transparent;
+
+  color: #3e4348;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =====================================================
+   MAIN BUILDER
+===================================================== */
+
+.profile-builder {
+  display: grid;
+
+  grid-template-columns: 390px minmax(0, 1fr);
+
+  min-height: calc(100vh - 76px);
+}
+
+
+/* =====================================================
+   LEFT SIDEBAR
+===================================================== */
+
+.profile-sidebar {
+  background: #ffffff;
+
+  border-right: 1px solid #e2e6ea;
+
+  padding-bottom: 30px;
+}
+
+
+/* =====================================================
+   CREATE RESUME
+===================================================== */
+
+.create-resume-card {
+  width: calc(100% - 24px);
+
+  margin: 14px 12px;
+
+  border: none;
+
+  border-radius: 13px;
+
+  padding: 12px;
+
+  background: linear-gradient(
+    110deg,
+    #0878dc,
+    #0068c9
+  );
+
+  color: white;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  box-shadow: 0 3px 10px
+    rgba(0, 100, 200, 0.15);
+}
+
+.create-resume-card strong {
+  display: block;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.create-resume-card small {
+  display: block;
+
+  margin-top: 3px;
+
+  opacity: 0.85;
+
+  font-size: 12px;
+}
+
+.create-resume-card > svg {
+  margin-left: auto;
+}
+
+
+/* =====================================================
+   MINI RESUME
+===================================================== */
+
+.resume-mini-preview {
+  width: 70px;
+  height: 70px;
+
+  flex-shrink: 0;
+
+  background: white;
+
+  border-radius: 6px;
+
+  padding: 7px;
+
+  display: flex;
+
+  gap: 5px;
+}
+
+.mini-photo {
+  width: 20px;
+  height: 20px;
+
+  background: #ffbd55;
+
+  border-radius: 3px;
+}
+
+.mini-lines {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.mini-lines span {
+  height: 4px;
+
+  background: #dce5ee;
+
+  border-radius: 10px;
+}
+
+
+/* =====================================================
+   COMPLETION
+===================================================== */
+
+.completion-card {
+  margin: 14px;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  background: #eff8ff;
+}
+
+.completion-card h2 {
+  margin: 0;
+
+  font-size: 19px;
+
+  font-weight: 500;
+}
+
+.completion-card p {
+  margin: 7px 0 18px;
+
+  color: #737c84;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+}
+
+.completion-row {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+.completion-bar {
+  flex: 1;
+
+  height: 8px;
+
+  background: #dfe5e9;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+.completion-bar div {
+  height: 100%;
+
+  background: #08a95b;
+
+  border-radius: 10px;
+
+  transition: width 0.3s ease;
+}
+
+.completion-row strong {
+  color: #08a95b;
+
+  font-size: 15px;
+}
+
+
+/* =====================================================
+   SECTION LIST
+===================================================== */
+
+.profile-section-list {
+  margin-top: 20px;
+}
+
+.profile-section-item {
+  width: 100%;
+
+  min-height: 66px;
+
+  border: none;
+
+  border-left: 4px solid transparent;
+
+  background: white;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 0 25px;
+
+  color: #444;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  font-size: 17px;
+
+  transition: 0.2s;
+}
+
+.profile-section-item:hover {
+  background: #f8fafc;
+}
+
+.profile-section-item.active {
+  border-left-color: #0878dc;
+
+  color: #0878dc;
+
+  background: #fafcff;
+}
+
+.profile-section-item small {
+  margin-left: 3px;
+
+  padding: 4px 8px;
+
+  border-radius: 5px;
+
+  background: #fff0eb;
+
+  color: #b34c2e;
+
+  font-size: 11px;
+}
+
+.section-status {
+  width: 27px;
+  height: 27px;
+
+  border-radius: 50%;
+
+  border: 2px solid #c7cbd0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.section-status.completed {
+  border-color: #08b35e;
+
+  background: #08b35e;
+
+  color: white;
+}
+
+
+/* =====================================================
+   RIGHT CONTENT
+===================================================== */
+
+.profile-content {
+  position: relative;
+
+  background: #ffffff;
+
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.content-header {
+  min-height: 75px;
+
+  border-bottom: 1px solid #e5e8eb;
+
+  padding: 20px 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.content-header h2 {
+  margin: 0;
+
+  font-size: 22px;
+
+  font-weight: 500;
+}
+
+.content-header p {
+  margin: 4px 0 0;
+
+  color: #7d858c;
+
+  font-size: 13px;
+}
+
+.content-icons {
+  display: flex;
+
+  gap: 20px;
+}
+
+
+/* =====================================================
+   FORM CONTAINER
+===================================================== */
+
+.profile-form-container {
+  flex: 1;
+
+  padding: 35px 40px 100px;
+
+  overflow-y: auto;
+}
+
+.section-form {
+  max-width: 1050px;
+
+  margin: auto;
+}
+
+.form-section-title {
+  margin-bottom: 30px;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid #edf0f2;
+}
+
+.form-section-title h2 {
+  margin: 0;
+
+  font-size: 24px;
+
+  font-weight: 500;
+}
+
+.form-section-title p {
+  margin: 6px 0 0;
+
+  color: #7b838a;
+
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   BASIC PROFILE
+===================================================== */
+
+.basic-profile-grid {
+  display: grid;
+
+  grid-template-columns: 160px 1fr;
+
+  gap: 35px;
+
+  margin-bottom: 40px;
+}
+
+.photo-column {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 14px;
+}
+
+.profile-photo {
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+
+  overflow: hidden;
+
+  background: #f1f2f4;
+
+  color: #92999f;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e1e4e7;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.photo-upload {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: #0878dc;
+
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+.photo-upload input {
+  display: none;
+}
+
+
+/* =====================================================
+   FORM GRID
+===================================================== */
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 25px 35px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.input-wrapper label,
+.field-label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #34404a;
+
+  font-size: 14px;
+}
+
+.required {
+  color: #e33b2f;
+
+  margin-left: 3px;
+}
+
+.input-with-icon {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+
+  left: 15px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #737c84;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+  width: 100%;
+
+  height: 55px;
+
+  border: 1px solid #d9dde1;
+
+  border-radius: 11px;
+
+  padding: 0 15px;
+
+  outline: none;
+
+  background: white;
+
+  color: #29323a;
+
+  font-size: 15px;
+
+  box-sizing: border-box;
+
+  transition: 0.2s;
+}
+
+.input-with-icon input {
+  padding-left: 45px;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+  border-color: #0878dc;
+
+  box-shadow: 0 0 0 3px
+    rgba(8, 120, 220, 0.08);
+}
+
+.input-wrapper input:disabled,
+.input-wrapper select:disabled {
+  background: #f7f8f9;
+
+  color: #858c92;
+}
+
+
+/* =====================================================
+   FORM BLOCK
+===================================================== */
+
+.form-block {
+  margin-top: 40px;
+
+  padding-top: 30px;
+
+  border-top: 1px solid #edf0f2;
+}
+
+
+/* =====================================================
+   CHOICES
+===================================================== */
+
+.choice-group {
+  margin-bottom: 30px;
+}
+
+.choice-group > label {
+  display: block;
+
+  margin-bottom: 12px;
+
+  font-size: 14px;
+}
+
+.choice-row {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.choice {
+  min-height: 50px;
+
+  padding: 0 22px;
+
+  border: 1px dashed #c9ced3;
+
+  border-radius: 28px;
+
+  background: white;
+
+  color: #34404a;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  transition: 0.2s;
+}
+
+.choice:hover {
+  border-color: #0878dc;
+}
+
+.choice.selected {
+  border: 2px solid #0878dc;
+
+  background: #f4f9ff;
+
+  color: #0759a4;
+}
+
+
+/* =====================================================
+   CAREER GOAL
+===================================================== */
+
+.career-goal-box {
+  min-height: 70px;
+
+  border: 1px solid #d9dde1;
+
+  border-radius: 11px;
+
+  padding: 10px 15px;
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.selected-goals {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+.goal-tag {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 9px 13px;
+
+  border: 1px solid #ccd2d7;
+
+  border-radius: 22px;
+
+  background: white;
+
+  color: #36404a;
+
+  font-size: 14px;
+}
+
+.goal-tag button {
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  color: #59636c;
+
+  display: flex;
+}
+
+.career-goal-box select {
+  min-width: 150px;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #9299a0;
+
+  padding: 8px;
+}
+
+
+/* =====================================================
+   SKILLS
+===================================================== */
+
+.skill-input {
+  display: flex;
+
+  gap: 10px;
+
+  margin-bottom: 25px;
+}
+
+.skill-input input {
+  flex: 1;
+
+  height: 52px;
+
+  border: 1px solid #d9dde1;
+
+  border-radius: 10px;
+
+  padding: 0 15px;
+
+  outline: none;
+}
+
+.skill-input button {
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 0 20px;
+
+  background: #0878dc;
+
+  color: white;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.skills-container {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+}
+
+.skill-tag {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 15px;
+
+  background: #eef6ff;
+
+  color: #0869bd;
+
+  border-radius: 22px;
+
+  font-size: 14px;
+}
+
+.skill-tag button {
+  border: none;
+
+  background: transparent;
+
+  color: #0869bd;
+
+  cursor: pointer;
+
+  display: flex;
+}
+
+
+/* =====================================================
+   TEXTAREA
+===================================================== */
+
+.large-textarea {
+  width: 100%;
+
+  min-height: 220px;
+
+  resize: vertical;
+
+  border: 1px solid #d9dde1;
+
+  border-radius: 12px;
+
+  padding: 16px;
+
+  font-size: 15px;
+
+  outline: none;
+
+  box-sizing: border-box;
+}
+
+.large-textarea:focus {
+  border-color: #0878dc;
+
+  box-shadow: 0 0 0 3px
+    rgba(8, 120, 220, 0.08);
+}
+
+.character-count {
+  text-align: right;
+
+  color: #8b939a;
+
+  font-size: 12px;
+
+  margin-top: 7px;
+}
+
+
+/* =====================================================
+   RESUME CARD
+===================================================== */
+
+.resume-action-card {
+  padding: 25px;
+
+  border: 1px solid #dce2e7;
+
+  border-radius: 13px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  background: #fafcff;
+}
+
+.resume-action-card > svg {
+  color: #0878dc;
+}
+
+.resume-action-card h3 {
+  margin: 0 0 5px;
+
+  font-size: 18px;
+}
+
+.resume-action-card p {
+  margin: 0;
+
+  color: #78818a;
+
+  font-size: 13px;
+}
+
+.resume-action-card button {
+  margin-left: auto;
+
+  border: none;
+
+  background: #0878dc;
+
+  color: white;
+
+  border-radius: 9px;
+
+  padding: 11px 18px;
+
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-state {
+  padding: 50px;
+
+  border: 1px dashed #d6dce1;
+
+  border-radius: 13px;
+
+  text-align: center;
+
+  color: #89929a;
+}
+
+.empty-state svg {
+  margin: 0 auto 12px;
+}
+
+.empty-state.large {
+  padding: 80px 30px;
+}
+
+.empty-state h3 {
+  color: #454e56;
+
+  margin: 8px 0;
+}
+
+.empty-state p {
+  max-width: 450px;
+
+  margin: 0 auto 20px;
+
+  font-size: 14px;
+}
+
+.primary-outline-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 10px 17px;
+
+  border: 1px solid #0878dc;
+
+  border-radius: 9px;
+
+  color: #0878dc;
+
+  background: white;
+
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   SAVE BAR
+===================================================== */
+
+.profile-save-bar {
+  position: sticky;
+
+  bottom: 0;
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  padding: 14px 30px;
+
+  border-top: 1px solid #e2e6e9;
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.97
+  );
+
+  z-index: 10;
+}
+
+.save-profile-button {
+  min-width: 120px;
+
+  height: 55px;
+
+  border: none;
+
+  border-radius: 28px;
+
+  background: #0878dc;
+
+  color: white;
+
+  font-size: 16px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px
+    rgba(8, 120, 220, 0.2);
+}
+
+.save-profile-button:hover {
+  background: #066bc5;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+  .profile-builder {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .profile-form-container {
+    padding: 30px 25px 100px;
+  }
+
+}
+
+
+@media (max-width: 850px) {
+
+  .profile-builder {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-sidebar {
+    border-right: none;
+
+    border-bottom: 1px solid #e2e6ea;
+  }
+
+  .profile-section-list {
+    display: flex;
+
+    overflow-x: auto;
+  }
+
+  .profile-section-item {
+    min-width: 170px;
+
+    border-left: none;
+
+    border-bottom: 3px solid transparent;
+
+    padding: 15px;
+  }
+
+  .profile-section-item.active {
+    border-left: none;
+
+    border-bottom-color: #0878dc;
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .profile-topbar {
+    padding: 0 15px;
+  }
+
+  .profile-title h1 {
+    font-size: 18px;
+  }
+
+  .basic-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-column {
+    align-items: flex-start;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .profile-form-container {
+    padding: 25px 16px 100px;
+  }
+
+  .content-header {
+    padding: 18px 16px;
+  }
+
+  .choice {
+    width: 100%;
+  }
+
+  .resume-action-card {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .resume-action-card button {
+    margin-left: 0;
+  }
+
+}
