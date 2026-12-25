@@ -1,0 +1,194 @@
+﻿========== CAREERSAKHA PROJECT STRUCTURE ==========
+Project Path: C:\Users\abhi2\OneDrive\Desktop\CareerSakha-\frontend
+
+[FOLDER] public
+[FOLDER] src
+[FILE]   .gitignore
+[FILE]   components.json
+[FILE]   eslint.config.js
+[FILE]   index.html
+[FILE]   jsconfig.json
+[FILE]   package-lock.json
+[FILE]   package.json
+[FILE]   README.md
+[FILE]   src-structure.txt
+[FILE]   vite.config.js
+[FILE]   public\favicon.svg
+[FILE]   public\icons.svg
+[FOLDER] src\assets
+[FOLDER] src\components
+[FOLDER] src\context
+[FOLDER] src\data
+[FOLDER] src\hooks
+[FOLDER] src\lib
+[FOLDER] src\pages
+[FOLDER] src\services
+[FILE]   src\App.css
+[FILE]   src\index.css
+[FILE]   src\main.jsx
+[FILE]   src\assets\hero.png
+[FILE]   src\assets\react.svg
+[FILE]   src\assets\vite.svg
+[FOLDER] src\components\hackathons
+[FOLDER] src\components\internships
+[FOLDER] src\components\jobs
+[FOLDER] src\components\liveAvatar
+[FOLDER] src\components\Resume
+[FOLDER] src\components\shared
+[FOLDER] src\components\ui
+[FOLDER] src\components\user
+[FILE]   src\components\AppSidebar.jsx
+[FILE]   src\components\hackathons\HackathonCard.jsx
+[FILE]   src\components\hackathons\HackathonDetailsDialog.jsx
+[FILE]   src\components\internships\FeaturedInternships.jsx
+[FILE]   src\components\internships\InternshipCard.jsx
+[FILE]   src\components\internships\InternshipDetailsDialog.jsx
+[FILE]   src\components\internships\InternshipFilters.jsx
+[FILE]   src\components\internships\InternshipSearchBar.jsx
+[FILE]   src\components\internships\SavedInternships.jsx
+[FILE]   src\components\jobs\FeaturedJobs.jsx
+[FILE]   src\components\jobs\JobCard.jsx
+[FILE]   src\components\jobs\JobDetailsDialog.jsx
+[FILE]   src\components\jobs\JobFilters.jsx
+[FILE]   src\components\jobs\SavedJobs.jsx
+[FILE]   src\components\jobs\SearchBar.jsx
+[FILE]   src\components\liveAvatar\LiveAvatar.jsx
+[FILE]   src\components\Resume\ATSScore.jsx
+[FILE]   src\components\Resume\Certificates.jsx
+[FILE]   src\components\Resume\Education.jsx
+[FILE]   src\components\Resume\Experience.jsx
+[FILE]   src\components\Resume\PersonalInfo.jsx
+[FILE]   src\components\Resume\Projects.jsx
+[FILE]   src\components\Resume\Skills.jsx
+[FILE]   src\components\shared\Footer.jsx
+[FILE]   src\components\shared\MyNavbar.jsx
+[FILE]   src\components\ui\accordion.jsx
+[FILE]   src\components\ui\badge.jsx
+[FILE]   src\components\ui\button.jsx
+[FILE]   src\components\ui\card.jsx
+[FILE]   src\components\ui\dialog.jsx
+[FILE]   src\components\ui\field.jsx
+[FILE]   src\components\ui\input.jsx
+[FILE]   src\components\ui\label.jsx
+[FILE]   src\components\ui\progress.jsx
+[FILE]   src\components\ui\scroll-area.jsx
+[FILE]   src\components\ui\select.jsx
+[FILE]   src\components\ui\separator.jsx
+[FILE]   src\components\ui\sheet.jsx
+[FILE]   src\components\ui\sidebar.jsx
+[FILE]   src\components\ui\skeleton.jsx
+[FILE]   src\components\ui\tooltip.jsx
+[FILE]   src\components\user\CTA.jsx
+[FILE]   src\components\user\FAQ.jsx
+[FILE]   src\components\user\Feature.jsx
+[FILE]   src\components\user\Hero.jsx
+[FILE]   src\components\user\WhyChoose.jsx
+[FILE]   src\context\AuthContext.jsx
+[FILE]   src\data\companies.js
+[FILE]   src\data\hackathonData.js
+[FILE]   src\data\internshipData.js
+[FILE]   src\data\jobData.js
+[FILE]   src\data\resumeData.js
+[FILE]   src\hooks\use-mobile.js
+[FILE]   src\lib\apiConfig.js
+[FILE]   src\lib\axios.js
+[FILE]   src\lib\utils.js
+[FOLDER] src\pages\profile
+[FOLDER] src\pages\Protected
+[FOLDER] src\pages\public
+[FOLDER] src\pages\resume
+[FILE]   src\pages\profile\profile.css
+[FILE]   src\pages\profile\Profile.jsx
+[FILE]   src\pages\Protected\AdminAddQuizPage.jsx
+[FILE]   src\pages\Protected\AdminDashboardPage.jsx
+[FILE]   src\pages\Protected\AICareerTwinPage.jsx
+[FILE]   src\pages\Protected\CareerAssessmentPage.jsx
+[FILE]   src\pages\Protected\CompanyDetailsPage.jsx
+[FILE]   src\pages\Protected\CompanyHub.jsx
+[FILE]   src\pages\Protected\CompanyHubPage.jsx
+[FILE]   src\pages\Protected\DashboardHome.jsx
+[FILE]   src\pages\Protected\DashboardPage.jsx
+[FILE]   src\pages\Protected\EnglishSpeakingPage.jsx
+[FILE]   src\pages\Protected\HackathonsPage.jsx
+[FILE]   src\pages\Protected\InternshipsPage.jsx
+[FILE]   src\pages\Protected\InterviewResultPage.jsx
+[FILE]   src\pages\Protected\InterviewSessionPage.jsx
+[FILE]   src\pages\Protected\JobsPage.jsx
+[FILE]   src\pages\Protected\LearningRoadmapPage.jsx
+[FILE]   src\pages\Protected\MockInterviewPage.jsx
+[FILE]   src\pages\Protected\NotificationsPage.jsx
+[FILE]   src\pages\Protected\ProfilePage.jsx
+[FILE]   src\pages\Protected\QuizPage.jsx
+[FILE]   src\pages\Protected\ResumeAnalyzerPage.jsx
+[FILE]   src\pages\Protected\SettingsPage.jsx
+[FILE]   src\pages\public\AppLayout.jsx
+[FILE]   src\pages\public\FeaturesPage.jsx
+[FILE]   src\pages\public\HomePage.jsx
+[FILE]   src\pages\public\LoginPage.jsx
+[FILE]   src\pages\public\SignupPage.jsx
+[FILE]   src\pages\resume\JobDescriptionAnalyzer.jsx
+[FILE]   src\pages\resume\resume.css
+[FILE]   src\pages\resume\ResumeBuilder.jsx
+[FILE]   src\pages\resume\ResumeForm.jsx
+[FILE]   src\pages\resume\ResumePreview.jsx
+[FILE]   src\services\auth.service.js
+[FILE]   src\services\dashboard.service.js
+[FILE]   src\services\jobsService.js
+[FILE]   src\services\quiz.service.js
+[FILE]   src\services\user.service.js
+
+========== PACKAGE.JSON FILES ==========
+
+----- package.json -----
+{
+  "name": "quizify",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.9",
+    "@heygen/liveavatar-web-sdk": "^0.0.18",
+    "@radix-ui/react-dialog": "^1.1.17",
+    "@radix-ui/react-dropdown-menu": "^2.1.18",
+    "@radix-ui/react-select": "^2.3.1",
+    "@radix-ui/react-slot": "^1.3.0",
+    "@radix-ui/react-tooltip": "^1.2.10",
+    "@tailwindcss/vite": "^4.3.0",
+    "axios": "^1.18.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.40.0",
+    "lucide-react": "^1.17.0",
+    "next-themes": "^0.4.6",
+    "radix-ui": "^1.5.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-hot-toast": "^2.6.0",
+    "react-router": "^7.17.0",
+    "react-router-dom": "^7.18.0",
+    "react-to-print": "^3.3.0",
+    "shadcn": "^4.11.0",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.0",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.9.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "vite": "^8.0.12"
+  }
+}

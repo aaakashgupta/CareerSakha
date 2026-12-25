@@ -1,3 +1,4 @@
+
 import React from "react";
 
 import {
@@ -7,18 +8,23 @@ import {
   BriefcaseBusiness,
   GraduationCap,
   Trophy,
+  Medal,
   Building2,
   Brain,
+  Sparkles,
   Map,
   FileText,
   FileSearch,
   Mic,
+  MessageCircle,
   Bell,
   Settings,
   ShieldCheck,
   PlusCircle,
   ListChecks,
   Users,
+  ClipboardCheck,
+  CalendarCheck,
 } from "lucide-react";
 
 import {
@@ -26,7 +32,9 @@ import {
   useLocation,
 } from "react-router-dom";
 
-import { useAuthContext } from "../context/AuthContext";
+import {
+  useAuthContext,
+} from "../context/AuthContext";
 
 import {
   Sidebar,
@@ -39,10 +47,9 @@ import {
   SidebarMenuItem,
 } from "./ui/sidebar";
 
-
-// =====================================================
+// ======================================================
 // MAIN MENU
-// =====================================================
+// ======================================================
 
 const mainMenu = [
   {
@@ -50,13 +57,11 @@ const mainMenu = [
     url: "/",
     icon: House,
   },
-
   {
     title: "Dashboard",
     url: "/dashboard",
     icon: LayoutDashboard,
   },
-
   {
     title: "Profile",
     url: "/dashboard/profile",
@@ -64,10 +69,9 @@ const mainMenu = [
   },
 ];
 
-
-// =====================================================
-// EXPLORE
-// =====================================================
+// ======================================================
+// EXPLORE & OPPORTUNITIES
+// ======================================================
 
 const exploreMenu = [
   {
@@ -75,19 +79,21 @@ const exploreMenu = [
     url: "/dashboard/jobs",
     icon: BriefcaseBusiness,
   },
-
   {
     title: "Internships",
     url: "/dashboard/internships",
     icon: GraduationCap,
   },
-
   {
     title: "Hackathons",
     url: "/dashboard/hackathons",
     icon: Trophy,
   },
-
+  {
+    title: "Quiz Arena",
+    url: "/dashboard/company-challenges",
+    icon: Medal,
+  },
   {
     title: "Companies",
     url: "/dashboard/companies",
@@ -95,47 +101,87 @@ const exploreMenu = [
   },
 ];
 
-
-// =====================================================
+// ======================================================
 // CAREER TOOLS
-// =====================================================
+// ======================================================
 
 const careerTools = [
+  {
+    title: "AI Career Twin",
+    url: "/dashboard/ai-career-twin",
+    icon: Sparkles,
+  },
   {
     title: "Career Assessment",
     url: "/dashboard/career-assessment",
     icon: Brain,
   },
-
   {
     title: "Learning Roadmap",
     url: "/dashboard/roadmap",
     icon: Map,
   },
-
   {
     title: "Resume Builder",
     url: "/dashboard/resume-builder",
     icon: FileText,
   },
-
   {
     title: "Resume Analyzer",
     url: "/dashboard/resume-analyzer",
     icon: FileSearch,
   },
+];
 
+// ======================================================
+// LEARNING & PRACTICE
+// ======================================================
+
+const learningTools = [
+  {
+    title: "Quiz Center",
+    url: "/dashboard/quiz",
+    icon: ClipboardCheck,
+  },
+  {
+    title: "Weekly Checkpoint",
+    url: "/dashboard/weekly-checkpoint",
+    icon: CalendarCheck,
+  },
+];
+
+// ======================================================
+// INTERVIEW & COMMUNICATION
+// ======================================================
+
+const interviewTools = [
   {
     title: "Mock Interview",
     url: "/dashboard/mock-interview",
     icon: Mic,
   },
+  {
+    title: "English Speaking",
+    url: "/dashboard/english-speaking",
+    icon: MessageCircle,
+  },
 ];
 
+// ======================================================
+// ORGANIZER PORTAL
+// ======================================================
 
-// =====================================================
-// OTHERS
-// =====================================================
+const organizerMenu = [
+  {
+    title: "Organizer Portal",
+    url: "/dashboard/organizer-portal",
+    icon: Building2,
+  },
+];
+
+// ======================================================
+// PREFERENCES
+// ======================================================
 
 const othersMenu = [
   {
@@ -143,7 +189,6 @@ const othersMenu = [
     url: "/dashboard/notifications",
     icon: Bell,
   },
-
   {
     title: "Settings",
     url: "/dashboard/settings",
@@ -151,10 +196,9 @@ const othersMenu = [
   },
 ];
 
-
-// =====================================================
+// ======================================================
 // ADMIN
-// =====================================================
+// ======================================================
 
 const adminMenu = [
   {
@@ -162,263 +206,215 @@ const adminMenu = [
     url: "/dashboard/admin",
     icon: ShieldCheck,
   },
-
   {
     title: "Add Quiz",
     url: "/dashboard/admin/add-quiz",
     icon: PlusCircle,
   },
-
   {
     title: "Manage Quizzes",
     url: "/dashboard/admin/quizzes",
     icon: ListChecks,
   },
-
   {
     title: "Manage Users",
     url: "/dashboard/admin/users",
     icon: Users,
   },
+  {
+    title: "Competition Review",
+    url: "/dashboard/admin/competition-review",
+    icon: ClipboardCheck,
+  },
 ];
 
-
-// =====================================================
-// SIDEBAR COMPONENT
-// =====================================================
+// ======================================================
+// COMPONENT
+// ======================================================
 
 export function AppSidebar() {
-
   const location = useLocation();
 
   const { user } = useAuthContext();
 
-  const isAdmin =
-    user?.role?.name === "admin";
+  // Admin check
+  const isAdmin = user?.role?.name === "admin";
 
+  // Active menu check
+  const isMenuActive = (url) => {
+    if (url === "/") {
+      return location.pathname === "/";
+    }
 
-  // ===================================================
-  // RENDER MENU
-  // ===================================================
+    return (
+      location.pathname === url ||
+      location.pathname.startsWith(`${url}/`)
+    );
+  };
 
+  // Render menu
   const renderMenu = (items) => {
-
     return items.map((item) => {
-
       const Icon = item.icon;
-
-
-      // Exact active route
-
-      const isExactMatch =
-        location.pathname === item.url;
-
-
-      // Child routes
-
-      const hasChildRoute =
-        item.url !== "/" &&
-        location.pathname.startsWith(
-          `${item.url}/`
-        );
-
-
-      const isActive =
-        isExactMatch ||
-        hasChildRoute;
-
+      const isActive = isMenuActive(item.url);
 
       return (
-        <SidebarMenuItem
-          key={item.title}
-        >
-
+        <SidebarMenuItem key={item.title}>
           <SidebarMenuButton
             asChild
+            isActive={isActive}
             tooltip={item.title}
             className={
               isActive
                 ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold"
-                : ""
+                : "transition-colors hover:bg-sidebar-accent/60"
             }
           >
-
             <Link
               to={item.url}
+              aria-current={isActive ? "page" : undefined}
               className="flex items-center gap-3 rounded-md px-3 py-2"
             >
-
               <Icon
                 size={20}
                 className="shrink-0"
               />
 
-              <span>
-                {item.title}
-              </span>
-
+              <span>{item.title}</span>
             </Link>
-
           </SidebarMenuButton>
-
         </SidebarMenuItem>
       );
     });
   };
 
-
-  // ===================================================
-  // UI
-  // ===================================================
+  // ====================================================
+  // RETURN
+  // ====================================================
 
   return (
-
     <Sidebar
       variant="sidebar"
       collapsible="icon"
     >
-
       <SidebarContent>
 
-
-        {/* =================================================
-            LOGO
-        ================================================= */}
-
+        {/* LOGO */}
         <SidebarGroup>
-
           <SidebarGroupLabel className="px-2 py-4 text-xl font-bold text-primary">
-
             CareerSakha
-
           </SidebarGroupLabel>
-
         </SidebarGroup>
 
-
-        {/* =================================================
-            MAIN MENU
-        ================================================= */}
-
+        {/* MAIN MENU */}
         <SidebarGroup>
-
           <SidebarGroupLabel>
             MAIN MENU
           </SidebarGroupLabel>
 
           <SidebarGroupContent>
-
             <SidebarMenu>
-
               {renderMenu(mainMenu)}
-
             </SidebarMenu>
-
           </SidebarGroupContent>
-
         </SidebarGroup>
 
-
-        {/* =================================================
-            EXPLORE
-        ================================================= */}
-
+        {/* EXPLORE & OPPORTUNITIES */}
         <SidebarGroup>
-
           <SidebarGroupLabel>
-            EXPLORE
+            EXPLORE OPPORTUNITIES
           </SidebarGroupLabel>
 
           <SidebarGroupContent>
-
             <SidebarMenu>
-
               {renderMenu(exploreMenu)}
-
             </SidebarMenu>
-
           </SidebarGroupContent>
-
         </SidebarGroup>
 
-
-        {/* =================================================
-            CAREER TOOLS
-        ================================================= */}
-
+        {/* CAREER DEVELOPMENT */}
         <SidebarGroup>
-
           <SidebarGroupLabel>
-            CAREER TOOLS
+            CAREER DEVELOPMENT
           </SidebarGroupLabel>
 
           <SidebarGroupContent>
-
             <SidebarMenu>
-
               {renderMenu(careerTools)}
-
             </SidebarMenu>
-
           </SidebarGroupContent>
-
         </SidebarGroup>
 
-
-        {/* =================================================
-            OTHERS
-        ================================================= */}
-
+        {/* LEARNING & PRACTICE */}
         <SidebarGroup>
-
           <SidebarGroupLabel>
-            OTHERS
+            LEARNING & PRACTICE
           </SidebarGroupLabel>
 
           <SidebarGroupContent>
-
             <SidebarMenu>
-
-              {renderMenu(othersMenu)}
-
+              {renderMenu(learningTools)}
             </SidebarMenu>
-
           </SidebarGroupContent>
-
         </SidebarGroup>
 
+        {/* INTERVIEW & COMMUNICATION */}
+        <SidebarGroup>
+          <SidebarGroupLabel>
+            INTERVIEW & COMMUNICATION
+          </SidebarGroupLabel>
 
-        {/* =================================================
-            ADMIN
-        ================================================= */}
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {renderMenu(interviewTools)}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
 
+        {/* ORGANIZER PORTAL */}
+        <SidebarGroup>
+          <SidebarGroupLabel>
+            ORGANIZER
+          </SidebarGroupLabel>
+
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {renderMenu(organizerMenu)}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {/* PREFERENCES */}
+        <SidebarGroup>
+          <SidebarGroupLabel>
+            PREFERENCES
+          </SidebarGroupLabel>
+
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {renderMenu(othersMenu)}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {/* ADMIN */}
         {isAdmin && (
-
           <SidebarGroup>
-
             <SidebarGroupLabel>
               ADMIN CONTROLS
             </SidebarGroupLabel>
 
             <SidebarGroupContent>
-
               <SidebarMenu>
-
                 {renderMenu(adminMenu)}
-
               </SidebarMenu>
-
             </SidebarGroupContent>
-
           </SidebarGroup>
-
         )}
 
       </SidebarContent>
-
     </Sidebar>
   );
 }
-
 
 export default AppSidebar;

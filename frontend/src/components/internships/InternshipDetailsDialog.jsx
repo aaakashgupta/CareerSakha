@@ -1,3 +1,6 @@
+
+import { useState } from "react";
+
 import {
   Dialog,
   DialogContent,
@@ -17,315 +20,540 @@ import {
   ExternalLink,
   CheckCircle2,
   Gift,
+  ShieldCheck,
+  AlertCircle,
+  GraduationCap,
+  Laptop,
+  CalendarDays,
+  Building2,
+  Globe,
+  FileText,
+  Sparkles,
+  Target,
+  XCircle,
 } from "lucide-react";
+
+const getLocationText = (location) => {
+  if (typeof location === "string") return location;
+
+  if (location && typeof location === "object") {
+    return (
+      location.city ||
+      location.name ||
+      location.address ||
+      [location.city, location.state].filter(Boolean).join(", ") ||
+      "Location not specified"
+    );
+  }
+
+  return "Location not specified";
+};
+
+const getVerificationStatus = (internship) => {
+  const status = String(
+    internship.verificationStatus ||
+      internship.status ||
+      "pending"
+  ).toLowerCase();
+
+  if (
+    status.includes("expired") ||
+    (internship.deadline &&
+      new Date(internship.deadline).getTime() < Date.now())
+  ) {
+    return "expired";
+  }
+
+  if (
+    status.includes("verified") &&
+    !status.includes("unverified")
+  ) {
+    return "verified";
+  }
+
+  return "pending";
+};
+
+const getWorkMode = (internship) => {
+  const mode = String(
+    internship.workMode ||
+      internship.workType ||
+      internship.mode ||
+      ""
+  ).toLowerCase();
+
+  if (
+    mode.includes("remote") ||
+    mode.includes("work from home") ||
+    mode === "wfh"
+  ) {
+    return "Remote";
+  }
+
+  if (mode.includes("hybrid")) return "Hybrid";
+
+  if (
+    mode.includes("onsite") ||
+    mode.includes("on-site") ||
+    mode.includes("office")
+  ) {
+    return "On-site";
+  }
+
+  return "Not specified";
+};
+
+const formatDate = (date) => {
+  if (!date) return "Not specified";
+
+  const parsed = new Date(date);
+
+  if (Number.isNaN(parsed.getTime())) {
+    return "Not specified";
+  }
+
+  return parsed.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+};
+
+const SectionHeading = ({ icon: Icon, children }) => (
+  <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold">
+    {Icon && <Icon className="h-5 w-5 text-primary" />}
+    {children}
+  </h3>
+);
+
+const DetailList = ({ items }) => {
+  if (!Array.isArray(items) || items.length === 0) return null;
+
+  return (
+    <ul className="space-y-3">
+      {items.map((item, index) => (
+        <li
+          key={`${item}-${index}`}
+          className="flex items-start gap-3 text-sm leading-6 text-muted-foreground"
+        >
+          <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-500" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+const InfoCard = ({ icon: Icon, label, value }) => (
+  <div className="rounded-xl border bg-card p-4">
+    <Icon className="mb-3 h-5 w-5 text-primary" />
+
+    <p className="text-xs text-muted-foreground">{label}</p>
+
+    <p className="mt-1 break-words text-sm font-semibold">
+      {value || "Not specified"}
+    </p>
+  </div>
+);
 
 const InternshipDetailsDialog = ({
   open,
   onOpenChange,
   internship,
 }) => {
+  const [logoError, setLogoError] = useState(false);
+
   if (!internship) return null;
+
+  const verificationStatus = getVerificationStatus(internship);
+
+  const isExpired = verificationStatus === "expired";
+
+  const isPreview = internship.listingType === "preview";
+
+  const applyUrl =
+    internship.applicationUrl ||
+    internship.applyLink ||
+    "";
+
+  const sourceUrl = internship.sourceUrl || applyUrl;
+
+  const locationText = getLocationText(internship.location);
+
+  const workMode = getWorkMode(internship);
+
+  const skills = Array.isArray(internship.skills)
+    ? internship.skills
+    : [];
+
+  const responsibilities = Array.isArray(
+    internship.responsibilities
+  )
+    ? internship.responsibilities
+    : [];
+
+  const requirements = Array.isArray(internship.requirements)
+    ? internship.requirements
+    : [];
+
+  const benefits = Array.isArray(internship.benefits)
+    ? internship.benefits
+    : [];
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl">
+      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto rounded-2xl p-0">
 
-        {/* ==========================================
-            HEADER
-        ========================================== */}
+        {/* HEADER */}
 
-        <DialogHeader>
-          <div className="flex items-start gap-4">
+        <div className="relative overflow-hidden border-b bg-gradient-to-br from-violet-500/10 via-background to-blue-500/10 p-6 sm:p-8">
+          <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-violet-500/10 blur-3xl" />
 
-            {/* Company Logo */}
+          <DialogHeader className="relative">
+            <div className="flex items-start gap-4">
 
-            <img
-              src={internship.logo}
-              alt={internship.company}
-              className="h-16 w-16 rounded-xl border bg-white object-contain p-2"
-            />
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-white shadow-sm">
+                {internship.logo && !logoError ? (
+                  <img
+                    src={internship.logo}
+                    alt={`${internship.company || "Company"} logo`}
+                    onError={() => setLogoError(true)}
+                    className="h-full w-full object-contain p-2"
+                  />
+                ) : (
+                  <Building2 className="h-8 w-8 text-slate-500" />
+                )}
+              </div>
 
-            <div className="flex-1">
+              <div className="min-w-0 flex-1">
+                <DialogTitle className="text-xl font-bold sm:text-2xl">
+                  {internship.role || "Internship Opportunity"}
+                </DialogTitle>
 
-              <DialogTitle className="text-2xl font-bold">
-                {internship.role}
-              </DialogTitle>
+                <DialogDescription className="mt-2 flex items-center gap-2 text-sm">
+                  <Building2 className="h-4 w-4 shrink-0" />
+                  {internship.company || "Company not specified"}
+                </DialogDescription>
 
-              <DialogDescription className="mt-1 text-base">
-                {internship.company}
-              </DialogDescription>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {internship.featured && (
+                    <Badge className="gap-1 bg-violet-600 text-white">
+                      <Sparkles className="h-3 w-3" />
+                      Featured
+                    </Badge>
+                  )}
 
+                  <Badge variant="secondary">
+                    {internship.type || "Internship"}
+                  </Badge>
+
+                  <Badge
+                    variant="outline"
+                    className={
+                      verificationStatus === "verified"
+                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600"
+                        : verificationStatus === "expired"
+                        ? "border-red-500/30 bg-red-500/10 text-red-600"
+                        : "border-amber-500/30 bg-amber-500/10 text-amber-600"
+                    }
+                  >
+                    {verificationStatus === "verified" ? (
+                      <ShieldCheck className="mr-1 h-3 w-3" />
+                    ) : verificationStatus === "expired" ? (
+                      <XCircle className="mr-1 h-3 w-3" />
+                    ) : (
+                      <AlertCircle className="mr-1 h-3 w-3" />
+                    )}
+
+                    {verificationStatus === "verified"
+                      ? "Verified"
+                      : verificationStatus === "expired"
+                      ? "Expired"
+                      : "Verification Pending"}
+                  </Badge>
+                </div>
+              </div>
             </div>
-
-          </div>
-        </DialogHeader>
-
-
-        {/* ==========================================
-            INTERNSHIP INFORMATION
-        ========================================== */}
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
-          {/* Location */}
-
-          <div className="rounded-xl border p-4">
-
-            <MapPin className="mb-2 h-5 w-5 text-primary" />
-
-            <p className="text-xs text-muted-foreground">
-              Location
-            </p>
-
-            <p className="mt-1 font-medium">
-              {internship.location}
-            </p>
-
-          </div>
-
-
-          {/* Stipend */}
-
-          <div className="rounded-xl border p-4">
-
-            <IndianRupee className="mb-2 h-5 w-5 text-primary" />
-
-            <p className="text-xs text-muted-foreground">
-              Stipend
-            </p>
-
-            <p className="mt-1 font-medium">
-              {internship.stipend}
-            </p>
-
-          </div>
-
-
-          {/* Duration */}
-
-          <div className="rounded-xl border p-4">
-
-            <Clock3 className="mb-2 h-5 w-5 text-primary" />
-
-            <p className="text-xs text-muted-foreground">
-              Duration
-            </p>
-
-            <p className="mt-1 font-medium">
-              {internship.duration}
-            </p>
-
-          </div>
-
-
-          {/* Type */}
-
-          <div className="rounded-xl border p-4">
-
-            <Briefcase className="mb-2 h-5 w-5 text-primary" />
-
-            <p className="text-xs text-muted-foreground">
-              Type
-            </p>
-
-            <p className="mt-1 font-medium">
-              {internship.type}
-            </p>
-
-          </div>
-
+          </DialogHeader>
         </div>
 
+        <div className="space-y-8 p-6 sm:p-8">
 
-        {/* ==========================================
-            FEATURED
-        ========================================== */}
+          {/* PREVIEW WARNING */}
 
-        {internship.featured && (
-          <div className="mt-6">
-            <Badge className="gap-1">
-              ⭐ Featured Internship
-            </Badge>
-          </div>
-        )}
+          {isPreview && (
+            <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
 
+              <div>
+                <h3 className="font-semibold text-amber-600">
+                  Company Role Preview
+                </h3>
 
-        {/* ==========================================
-            SKILLS
-        ========================================== */}
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  This listing is an illustrative role preview,
+                  not confirmation of an active internship vacancy.
+                  Visit the official company source to check current
+                  openings, eligibility, stipend and deadlines.
+                </p>
+              </div>
+            </div>
+          )}
 
-        <div className="mt-7">
+          {/* INFORMATION GRID */}
 
-          <h3 className="mb-3 text-lg font-semibold">
-            Required Skills
-          </h3>
+          <section>
+            <SectionHeading icon={Briefcase}>
+              Internship Overview
+            </SectionHeading>
 
-          <div className="flex flex-wrap gap-2">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <InfoCard
+                icon={MapPin}
+                label="Location"
+                value={locationText}
+              />
 
-            {internship.skills?.map((skill, index) => (
-              <Badge
-                key={index}
-                variant="secondary"
-                className="px-3 py-1"
-              >
-                {skill}
-              </Badge>
-            ))}
+              <InfoCard
+                icon={IndianRupee}
+                label="Stipend"
+                value={internship.stipend || "Not disclosed"}
+              />
 
-          </div>
+              <InfoCard
+                icon={Clock3}
+                label="Duration"
+                value={internship.duration}
+              />
 
-        </div>
+              <InfoCard
+                icon={Briefcase}
+                label="Internship Type"
+                value={internship.type}
+              />
 
+              <InfoCard
+                icon={Laptop}
+                label="Work Mode"
+                value={workMode}
+              />
 
-        {/* ==========================================
-            DESCRIPTION
-        ========================================== */}
+              <InfoCard
+                icon={GraduationCap}
+                label="Eligibility"
+                value={internship.eligibility}
+              />
+            </div>
+          </section>
 
-        <div className="mt-7">
+          {/* IMPORTANT DATES */}
 
-          <h3 className="mb-3 text-lg font-semibold">
-            Internship Description
-          </h3>
+          <section className="rounded-2xl border bg-muted/20 p-5">
+            <SectionHeading icon={CalendarDays}>
+              Important Dates
+            </SectionHeading>
 
-          <p className="leading-7 text-muted-foreground">
-            {internship.description}
-          </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  Application Deadline
+                </p>
+                <p className="mt-1 font-semibold">
+                  {formatDate(internship.deadline)}
+                </p>
+              </div>
 
-        </div>
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  Last Verified
+                </p>
+                <p className="mt-1 font-semibold">
+                  {formatDate(internship.lastVerifiedAt)}
+                </p>
+              </div>
+            </div>
+          </section>
 
+          {/* SKILLS */}
 
-        {/* ==========================================
-            RESPONSIBILITIES
-        ========================================== */}
+          {skills.length > 0 && (
+            <section>
+              <SectionHeading icon={Target}>
+                Skills & Technologies
+              </SectionHeading>
 
-        {internship.responsibilities?.length > 0 && (
-          <div className="mt-7">
-
-            <h3 className="mb-3 text-lg font-semibold">
-              Responsibilities
-            </h3>
-
-            <ul className="space-y-3">
-
-              {internship.responsibilities.map(
-                (item, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start gap-3 text-muted-foreground"
+              <div className="flex flex-wrap gap-2">
+                {skills.map((skill, index) => (
+                  <Badge
+                    key={`${skill}-${index}`}
+                    variant="secondary"
+                    className="rounded-lg px-3 py-1.5"
                   >
-                    <CheckCircle2
-                      size={18}
-                      className="mt-1 shrink-0 text-primary"
-                    />
+                    {skill}
+                  </Badge>
+                ))}
+              </div>
+            </section>
+          )}
 
-                    <span>{item}</span>
-                  </li>
-                )
-              )}
+          {/* DESCRIPTION */}
 
-            </ul>
+          <section>
+            <SectionHeading icon={FileText}>
+              Internship Description
+            </SectionHeading>
 
-          </div>
-        )}
+            <p className="whitespace-pre-line text-sm leading-7 text-muted-foreground">
+              {internship.description ||
+                "No detailed description is currently available. Please refer to the official company source."}
+            </p>
+          </section>
 
+          {/* RESPONSIBILITIES */}
 
-        {/* ==========================================
-            REQUIREMENTS
-        ========================================== */}
+          {responsibilities.length > 0 && (
+            <section>
+              <SectionHeading icon={CheckCircle2}>
+                Responsibilities
+              </SectionHeading>
 
-        {internship.requirements?.length > 0 && (
-          <div className="mt-7">
+              <DetailList items={responsibilities} />
+            </section>
+          )}
 
-            <h3 className="mb-3 text-lg font-semibold">
-              Requirements
-            </h3>
+          {/* REQUIREMENTS */}
 
-            <ul className="space-y-3">
+          {requirements.length > 0 && (
+            <section>
+              <SectionHeading icon={GraduationCap}>
+                Requirements
+              </SectionHeading>
 
-              {internship.requirements.map(
-                (item, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start gap-3 text-muted-foreground"
-                  >
-                    <CheckCircle2
-                      size={18}
-                      className="mt-1 shrink-0 text-primary"
-                    />
+              <DetailList items={requirements} />
+            </section>
+          )}
 
-                    <span>{item}</span>
-                  </li>
-                )
-              )}
+          {/* BENEFITS */}
 
-            </ul>
+          {benefits.length > 0 && (
+            <section>
+              <SectionHeading icon={Gift}>
+                Benefits
+              </SectionHeading>
 
-          </div>
-        )}
-
-
-        {/* ==========================================
-            BENEFITS
-        ========================================== */}
-
-        {internship.benefits?.length > 0 && (
-          <div className="mt-7">
-
-            <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold">
-              <Gift size={20} />
-              Benefits
-            </h3>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-
-              {internship.benefits.map(
-                (benefit, index) => (
+              <div className="grid gap-3 sm:grid-cols-2">
+                {benefits.map((benefit, index) => (
                   <div
-                    key={index}
-                    className="rounded-lg border px-4 py-3 text-sm text-muted-foreground"
+                    key={`${benefit}-${index}`}
+                    className="flex items-start gap-2 rounded-xl border p-4 text-sm text-muted-foreground"
                   >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                     {benefit}
                   </div>
-                )
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* VERIFICATION DETAILS */}
+
+          <section className="rounded-2xl border p-5">
+            <SectionHeading icon={ShieldCheck}>
+              Verification Information
+            </SectionHeading>
+
+            <div className="flex items-start gap-3">
+              {verificationStatus === "verified" ? (
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
+              ) : (
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
               )}
 
+              <div>
+                <p className="font-medium">
+                  {verificationStatus === "verified"
+                    ? "Verification marked complete"
+                    : verificationStatus === "expired"
+                    ? "This opportunity is expired"
+                    : "Verification is pending"}
+                </p>
+
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  {internship.verificationNote ||
+                    "Check the official company source for the latest vacancy information. CareerSakha does not guarantee that this internship is currently accepting applications."}
+                </p>
+              </div>
             </div>
+          </section>
 
-          </div>
-        )}
+          {/* OFFICIAL SOURCE */}
 
+          {sourceUrl && (
+            <section className="rounded-2xl border bg-muted/20 p-5">
+              <SectionHeading icon={Globe}>
+                Official Company Source
+              </SectionHeading>
 
-        {/* ==========================================
-            APPLY BUTTON
-        ========================================== */}
+              <p className="mb-4 text-sm leading-6 text-muted-foreground">
+                Use the official source to confirm the current
+                opening, eligibility criteria and application
+                instructions.
+              </p>
 
-        <div className="mt-8 flex flex-col gap-3 border-t pt-6 sm:flex-row sm:justify-end">
+              <a
+                href={sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+              >
+                Visit Official Careers Page
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </section>
+          )}
 
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => onOpenChange(false)}
-          >
-            Close
-          </Button>
+          {/* FOOTER ACTIONS */}
 
-          <Button
-            asChild
-            size="lg"
-          >
-            <a
-              href={internship.applyLink}
-              target="_blank"
-              rel="noopener noreferrer"
+          <div className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:justify-end">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+              className="rounded-xl"
             >
-              Apply Now
+              Close
+            </Button>
 
-              <ExternalLink className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
+            {applyUrl && !isExpired ? (
+              <Button
+                asChild
+                size="lg"
+                className="rounded-xl"
+              >
+                <a
+                  href={applyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit Application / Careers Page
+                  <ExternalLink className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                size="lg"
+                disabled
+                className="rounded-xl"
+              >
+                {isExpired
+                  ? "Application Closed"
+                  : "Application Link Unavailable"}
+              </Button>
+            )}
+          </div>
 
         </div>
-
       </DialogContent>
     </Dialog>
   );

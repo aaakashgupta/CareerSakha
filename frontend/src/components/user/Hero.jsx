@@ -1,615 +1,425 @@
+
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Sparkles,
   ArrowRight,
-  CheckCircle2,
-  BriefcaseBusiness,
-  GraduationCap,
-  Trophy,
-  FileText,
-  Brain,
-  Mic,
-  Search,
+  ArrowUpRight,
+  Sparkles,
   Target,
+  BrainCircuit,
+  FileText,
+  Mic,
+  BriefcaseBusiness,
+  CheckCircle2,
   TrendingUp,
-  Users,
+  GraduationCap,
+  Map,
+  Building2,
+  Search,
+  ShieldCheck,
+  Compass,
 } from "lucide-react";
-
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "../ui/button";
-import { Badge } from "../ui/badge";
-
-import { Link } from "react-router-dom";
-
-
-// =====================================================
-// STATS
-// =====================================================
-
-const stats = [
-  {
-    icon: Users,
-    value: "5K+",
-    label: "Students Guided",
-  },
-  {
-    icon: BriefcaseBusiness,
-    value: "150+",
-    label: "Companies",
-  },
-  {
-    icon: Trophy,
-    value: "95%",
-    label: "Readiness Score",
-  },
-];
-
-
-// =====================================================
-// FEATURES
-// =====================================================
 
 const careerTools = [
   {
-    icon: FileText,
-    title: "Resume Builder",
-    description: "Build an ATS-friendly resume.",
+    icon: Target,
+    title: "Career Assessment",
+    description: "Discover your strengths and direction.",
+    path: "/dashboard/career-assessment",
+    number: "01",
   },
   {
-    icon: Brain,
-    title: "Career Assessment",
-    description: "Discover your ideal career path.",
+    icon: FileText,
+    title: "Resume Intelligence",
+    description: "Build a resume that represents your skills.",
+    path: "/dashboard/resume-builder",
+    number: "02",
   },
   {
     icon: Mic,
-    title: "AI Mock Interview",
-    description: "Practice interviews with AI.",
+    title: "Mock Interview",
+    description: "Practice and improve your interview skills.",
+    path: "/dashboard/mock-interview",
+    number: "03",
   },
 ];
 
-
-// =====================================================
-// HERO
-// =====================================================
+const journeySteps = [
+  { number: "01", label: "Discover", icon: Compass },
+  { number: "02", label: "Prepare", icon: GraduationCap },
+  { number: "03", label: "Improve", icon: TrendingUp },
+  { number: "04", label: "Apply", icon: BriefcaseBusiness },
+];
 
 export default function Hero() {
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
+
+  const handleSearch = (event) => {
+    event.preventDefault();
+
+    const query = search.trim();
+
+    navigate(
+      query
+        ? `/dashboard/jobs?search=${encodeURIComponent(query)}`
+        : "/dashboard/jobs"
+    );
+  };
+
   return (
-    <section className="relative overflow-hidden bg-background">
-
-      {/* =================================================
-          BACKGROUND
-      ================================================= */}
-
-      <div className="pointer-events-none absolute inset-0 -z-10">
-
-        <div className="absolute left-1/2 top-[-250px] h-[550px] w-[800px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
-
-        <div className="absolute right-[-150px] top-[250px] h-[300px] w-[300px] rounded-full bg-blue-500/10 blur-3xl" />
-
+    <section className="relative isolate overflow-hidden bg-background">
+      {/* BACKGROUND */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-48 left-1/2 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-primary/[0.09] blur-[110px]" />
+        <div className="absolute right-[-140px] top-[25%] h-[380px] w-[380px] rounded-full bg-blue-500/[0.08] blur-[100px]" />
+        <div className="absolute bottom-[-180px] left-[-100px] h-[350px] w-[350px] rounded-full bg-primary/[0.06] blur-[100px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:64px_64px] opacity-[0.12]" />
       </div>
 
+      <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pb-24 lg:pt-24">
 
-      {/* =================================================
-          HERO CONTAINER
-      ================================================= */}
+        <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
 
-      <div className="container mx-auto px-6 py-20 md:py-28">
-
-        <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
-
-
-          {/* =================================================
-              LEFT CONTENT
-          ================================================= */}
-
+          {/* LEFT CONTENT */}
           <motion.div
-            initial={{
-              opacity: 0,
-              x: -40,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
-            transition={{
-              duration: 0.7,
-            }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="relative z-10"
           >
-
-            {/* BADGE */}
-
-            <Badge
-              variant="outline"
-              className="mb-6 gap-2 rounded-full border-primary/30 bg-primary/5 px-4 py-2 text-primary"
-            >
-
-              <Sparkles
-                size={15}
-                className="fill-primary/20"
-              />
-
-              AI-Powered Career Platform
-
-            </Badge>
-
-
-            {/* HEADING */}
-
-            <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
-
-              Your Career.
-
-              <span className="block text-primary">
-                Your Sakha.
-              </span>
-
-            </h1>
-
-
-            {/* DESCRIPTION */}
-
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
-
-              CareerSakha helps students discover opportunities,
-              build powerful resumes, improve their skills and
-              prepare for interviews — all in one place.
-
-            </p>
-
-
-            {/* =================================================
-                SEARCH BOX
-            ================================================= */}
-
-            <div className="mt-8 max-w-2xl rounded-2xl border bg-card p-2 shadow-lg">
-
-              <div className="flex flex-col gap-2 sm:flex-row">
-
-                <div className="flex min-h-[52px] flex-1 items-center gap-3 rounded-xl bg-muted/50 px-4">
-
-                  <Search
-                    size={20}
-                    className="text-muted-foreground"
-                  />
-
-                  <input
-                    type="text"
-                    placeholder="Search jobs, internships, skills..."
-                    className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-                  />
-
-                </div>
-
-
-                <Link to="/dashboard/jobs">
-
-                  <Button
-                    size="lg"
-                    className="h-[52px] w-full gap-2 rounded-xl sm:w-auto"
-                  >
-
-                    Search
-
-                    <ArrowRight size={17} />
-
-                  </Button>
-
-                </Link>
-
-              </div>
-
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.07] px-4 py-2 text-xs font-semibold tracking-wide text-primary sm:text-sm">
+              <Sparkles size={15} />
+              YOUR PERSONAL CAREER INTELLIGENCE
+              <ArrowUpRight size={14} />
             </div>
 
+            <h1 className="max-w-3xl text-[42px] font-black leading-[1.08] tracking-[-0.045em] sm:text-6xl lg:text-[68px]">
+              Don't Just Find
+              <span className="block">A Career.</span>
+              <span className="block bg-gradient-to-r from-primary via-blue-500 to-cyan-500 bg-clip-text text-transparent">
+                Build Your Future.
+              </span>
+            </h1>
 
-            {/* =================================================
-                CTA
-            ================================================= */}
+            <p className="mt-7 max-w-xl text-base leading-8 text-muted-foreground sm:text-lg">
+              From discovering your strengths to preparing for your dream
+              company, CareerSakha brings your entire career journey into
+              one intelligent workspace.
+            </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            {/* SEARCH */}
+            <form
+              onSubmit={handleSearch}
+              className="mt-9 flex max-w-2xl flex-col gap-2 rounded-2xl border border-border bg-card p-2 shadow-xl shadow-black/[0.04] sm:flex-row sm:items-center"
+            >
+              <div className="flex min-h-12 flex-1 items-center gap-3 px-3">
+                <Search size={20} className="shrink-0 text-muted-foreground" />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search jobs, internships or job roles..."
+                  aria-label="Search jobs and internships"
+                  className="w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                />
+              </div>
 
+              <Button
+                type="submit"
+                size="lg"
+                className="h-12 gap-2 rounded-xl px-5"
+              >
+                Explore Opportunities
+                <ArrowRight size={17} />
+              </Button>
+            </form>
+
+            {/* PRIMARY ACTIONS */}
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link to="/signup">
-
                 <Button
                   size="lg"
-                  className="gap-2 rounded-xl px-6"
+                  className="h-12 w-full gap-2 rounded-xl px-6 shadow-lg shadow-primary/20 sm:w-auto"
                 >
-
-                  Get Started
-
-                  <ArrowRight size={17} />
-
+                  Start Your Journey
+                  <ArrowUpRight size={17} />
                 </Button>
-
               </Link>
 
-
               <Link to="/features">
-
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-xl px-6"
+                  className="h-12 w-full gap-2 rounded-xl px-6 sm:w-auto"
                 >
-
-                  Explore Features
-
+                  Explore CareerSakha
+                  <ArrowRight size={16} />
                 </Button>
-
               </Link>
-
             </div>
 
-
-            {/* =================================================
-                TRUST POINTS
-            ================================================= */}
-
-            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted-foreground">
-
-              <span className="flex items-center gap-2">
-
-                <CheckCircle2
-                  size={16}
-                  className="text-primary"
-                />
-
-                AI Career Guidance
-
-              </span>
-
-
-              <span className="flex items-center gap-2">
-
-                <CheckCircle2
-                  size={16}
-                  className="text-primary"
-                />
-
-                ATS Resume Analysis
-
-              </span>
-
-
-              <span className="flex items-center gap-2">
-
-                <CheckCircle2
-                  size={16}
-                  className="text-primary"
-                />
-
-                Mock Interviews
-
-              </span>
-
+            {/* VALUE POINTS */}
+            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3">
+              {[
+                "Personalized Guidance",
+                "Skill Gap Analysis",
+                "Interview Preparation",
+              ].map((item) => (
+                <span
+                  key={item}
+                  className="flex items-center gap-2 text-xs font-medium text-muted-foreground sm:text-sm"
+                >
+                  <CheckCircle2 size={16} className="shrink-0 text-primary" />
+                  {item}
+                </span>
+              ))}
             </div>
 
+            {/* JOURNEY */}
+            <div className="mt-12 max-w-2xl border-t border-border pt-7">
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                Your journey, connected
+              </p>
 
-            {/* =================================================
-                STATS
-            ================================================= */}
+              <div className="grid grid-cols-4 gap-2">
+                {journeySteps.map((step, index) => {
+                  const Icon = step.icon;
 
-            <div className="mt-12 grid max-w-xl grid-cols-3 divide-x rounded-2xl border bg-card py-5 shadow-sm">
+                  return (
+                    <div key={step.number} className="relative">
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-primary/15 bg-primary/[0.07] text-primary">
+                        <Icon size={19} />
+                      </div>
 
-              {stats.map(
-                ({
-                  icon: Icon,
-                  value,
-                  label,
-                }) => (
+                      <p className="text-[10px] font-bold tracking-wider text-primary">
+                        {step.number}
+                      </p>
 
-                  <div
-                    key={label}
-                    className="px-3 text-center"
-                  >
+                      <p className="mt-1 text-xs font-semibold sm:text-sm">
+                        {step.label}
+                      </p>
 
-                    <div className="mb-2 flex justify-center">
-
-                      <Icon
-                        size={19}
-                        className="text-primary"
-                      />
-
+                      {index !== journeySteps.length - 1 && (
+                        <ArrowRight className="absolute right-1 top-3 hidden h-4 w-4 text-muted-foreground/50 sm:block" />
+                      )}
                     </div>
-
-                    <div className="text-xl font-bold md:text-2xl">
-
-                      {value}
-
-                    </div>
-
-                    <div className="mt-1 text-[11px] text-muted-foreground md:text-xs">
-
-                      {label}
-
-                    </div>
-
-                  </div>
-
-                )
-              )}
-
+                  );
+                })}
+              </div>
             </div>
-
           </motion.div>
 
-
-          {/* =================================================
-              RIGHT VISUAL
-          ================================================= */}
-
+          {/* RIGHT VISUAL */}
           <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.9,
-            }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-            }}
-            transition={{
-              duration: 0.7,
-              delay: 0.15,
-            }}
-            className="relative"
+            initial={{ opacity: 0, scale: 0.94, x: 18 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 0.75, delay: 0.12 }}
+            className="relative mx-auto w-full max-w-[570px]"
           >
+            <div className="absolute -inset-8 -z-10 rounded-full bg-primary/[0.09] blur-[75px]" />
 
-            {/* GLOW */}
+            {/* MAIN DASHBOARD */}
+            <div className="overflow-hidden rounded-[28px] border border-border bg-card shadow-2xl shadow-black/[0.10]">
 
-            <div className="absolute -inset-8 -z-10 rounded-full bg-primary/10 blur-3xl" />
-
-
-            {/* =================================================
-                DASHBOARD CARD
-            ================================================= */}
-
-            <div className="overflow-hidden rounded-3xl border bg-card shadow-2xl">
-
-              {/* TOP BAR */}
-
-              <div className="flex items-center justify-between border-b px-5 py-4">
-
-                <div>
-
-                  <div className="text-sm font-semibold">
-                    CareerSakha AI
+              {/* HEADER */}
+              <div className="flex items-center justify-between border-b border-border px-5 py-5 sm:px-7">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+                    <BrainCircuit size={22} />
                   </div>
 
-                  <div className="text-xs text-muted-foreground">
-                    Your career command center
+                  <div>
+                    <h2 className="text-sm font-bold sm:text-base">
+                      Career Intelligence
+                    </h2>
+                    <p className="text-[11px] text-muted-foreground sm:text-xs">
+                      Your personal career workspace
+                    </p>
                   </div>
-
                 </div>
 
-
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10">
-
-                  <Sparkles
-                    size={17}
-                    className="text-primary"
-                  />
-
+                <div className="flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1.5 text-[10px] font-semibold text-primary sm:text-xs">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  CareerSakha
                 </div>
-
               </div>
 
+              <div className="space-y-5 p-5 sm:p-7">
 
-              {/* PROFILE */}
+                {/* CAREER TWIN PANEL */}
+                <div className="relative overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.12] via-primary/[0.05] to-transparent p-5 sm:p-6">
+                  <div className="absolute -right-10 -top-12 h-36 w-36 rounded-full bg-primary/[0.10] blur-2xl" />
 
-              <div className="p-5">
+                  <div className="relative flex items-start justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs font-semibold text-primary">
+                        <Sparkles size={15} />
+                        YOUR CAREER TWIN
+                      </div>
 
-                <div className="rounded-2xl bg-muted/40 p-5">
+                      <h3 className="mt-3 text-xl font-bold sm:text-2xl">
+                        A journey built around you.
+                      </h3>
 
-                  <div className="flex items-center gap-4">
-
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-
-                      <Target
-                        size={27}
-                        className="text-primary"
-                      />
-
+                      <p className="mt-2 max-w-[310px] text-xs leading-6 text-muted-foreground sm:text-sm">
+                        Understand your skills, identify improvement areas
+                        and plan your next career move.
+                      </p>
                     </div>
 
+                    <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/20 bg-background/70 text-primary sm:flex">
+                      <Target size={25} />
+                    </div>
+                  </div>
+
+                  <div className="relative mt-5 grid grid-cols-3 gap-2">
+                    {[
+                      { label: "Discover", icon: Compass },
+                      { label: "Develop", icon: TrendingUp },
+                      { label: "Progress", icon: ShieldCheck },
+                    ].map((item) => {
+                      const Icon = item.icon;
+
+                      return (
+                        <div
+                          key={item.label}
+                          className="rounded-xl border border-border/60 bg-background/70 p-3"
+                        >
+                          <Icon size={17} className="text-primary" />
+                          <p className="mt-2 text-[10px] font-semibold sm:text-xs">
+                            {item.label}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* TOOLS */}
+                <div>
+                  <div className="mb-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-bold">
+                        Your Career Workspace
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Everything connected in one place
+                      </p>
+                    </div>
+
+                    <Sparkles size={19} className="text-primary" />
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {careerTools.map((tool) => {
+                      const Icon = tool.icon;
+
+                      return (
+                        <Link
+                          key={tool.number}
+                          to={tool.path}
+                          className="group flex items-center gap-3 rounded-2xl border border-border p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/[0.035] hover:shadow-md sm:p-4"
+                        >
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/[0.09] text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                            <Icon size={20} />
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-bold">
+                              {tool.title}
+                            </p>
+                            <p className="mt-1 text-[11px] leading-5 text-muted-foreground sm:text-xs">
+                              {tool.description}
+                            </p>
+                          </div>
+
+                          <ArrowUpRight
+                            size={18}
+                            className="shrink-0 text-muted-foreground transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                          />
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* OPPORTUNITY STRIP */}
+                <Link
+                  to="/dashboard/jobs"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-muted/40 p-4 transition-colors hover:border-primary/30 hover:bg-primary/[0.04]"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Building2 size={20} />
+                    </div>
 
                     <div>
-
-                      <div className="text-xs text-muted-foreground">
-                        Career Readiness
-                      </div>
-
-                      <div className="mt-1 text-2xl font-bold">
-                        82%
-                      </div>
-
+                      <p className="text-sm font-bold">
+                        Explore Opportunities
+                      </p>
+                      <p className="mt-1 text-[11px] text-muted-foreground">
+                        Jobs, internships and more
+                      </p>
                     </div>
-
-
-                    <div className="ml-auto">
-
-                      <TrendingUp
-                        size={22}
-                        className="text-primary"
-                      />
-
-                    </div>
-
                   </div>
 
-
-                  {/* PROGRESS */}
-
-                  <div className="mt-5">
-
-                    <div className="mb-2 flex justify-between text-xs text-muted-foreground">
-
-                      <span>
-                        Your progress
-                      </span>
-
-                      <span>
-                        82 / 100
-                      </span>
-
-                    </div>
-
-                    <div className="h-2 overflow-hidden rounded-full bg-background">
-
-                      <div className="h-full w-[82%] rounded-full bg-primary" />
-
-                    </div>
-
-                  </div>
-
-                </div>
-
-
-                {/* =================================================
-                    CAREER TOOLS
-                ================================================= */}
-
-                <div className="mt-5">
-
-                  <div className="mb-3 flex items-center justify-between">
-
-                    <span className="text-sm font-semibold">
-                      Recommended for you
-                    </span>
-
-                    <span className="text-xs text-primary">
-                      AI Suggestions
-                    </span>
-
-                  </div>
-
-
-                  <div className="space-y-2">
-
-                    {careerTools.map(
-                      ({
-                        icon: Icon,
-                        title,
-                        description,
-                      }) => (
-
-                        <div
-                          key={title}
-                          className="flex items-center gap-3 rounded-xl border bg-background p-3 transition hover:border-primary/30"
-                        >
-
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-
-                            <Icon
-                              size={18}
-                              className="text-primary"
-                            />
-
-                          </div>
-
-
-                          <div className="min-w-0">
-
-                            <div className="text-sm font-medium">
-                              {title}
-                            </div>
-
-                            <div className="truncate text-xs text-muted-foreground">
-                              {description}
-                            </div>
-
-                          </div>
-
-
-                          <ArrowRight
-                            size={15}
-                            className="ml-auto text-muted-foreground"
-                          />
-
-                        </div>
-
-                      )
-                    )}
-
-                  </div>
-
-                </div>
+                  <ArrowRight size={18} className="text-primary" />
+                </Link>
 
               </div>
-
             </div>
 
-
-            {/* =================================================
-                FLOATING BADGE
-            ================================================= */}
-
+            {/* FLOATING NOTE */}
             <motion.div
-              animate={{
-                y: [0, -7, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute -right-3 -top-5 flex items-center gap-2 rounded-2xl border bg-card px-4 py-3 text-sm font-semibold shadow-xl sm:-right-5"
+              animate={{ y: [0, -7, 0] }}
+              transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -left-3 top-[22%] hidden items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-xs font-semibold shadow-xl sm:flex lg:-left-8"
             >
-
-              <Trophy
-                size={17}
-                className="text-yellow-500"
-              />
-
-              <span>
-                Career Goal: Developer
-              </span>
-
+              <div className="rounded-lg bg-primary/10 p-2 text-primary">
+                <GraduationCap size={17} />
+              </div>
+              One connected career journey
             </motion.div>
 
-
-            {/* =================================================
-                FLOATING RESUME BADGE
-            ================================================= */}
-
             <motion.div
-              animate={{
-                y: [0, 6, 0],
-              }}
-              transition={{
-                duration: 3.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute -bottom-5 -left-4 flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-xl sm:-left-7"
+              animate={{ y: [0, 7, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -bottom-5 -right-2 hidden items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-xs font-semibold shadow-xl sm:flex lg:-right-5"
             >
-
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
-
-                <FileText
-                  size={18}
-                  className="text-primary"
-                />
-
+              <div className="rounded-lg bg-primary/10 p-2 text-primary">
+                <TrendingUp size={17} />
               </div>
-
-              <div>
-
-                <div className="text-xs text-muted-foreground">
-                  Resume ATS Score
-                </div>
-
-                <div className="text-lg font-bold">
-                  91/100
-                </div>
-
-              </div>
-
+              Learn. Improve. Move Forward.
             </motion.div>
-
           </motion.div>
+        </div>
 
+        {/* BOTTOM PLATFORM STATEMENT */}
+        <div className="mt-20 border-t border-border pt-8 lg:mt-24">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                More than a job portal
+              </p>
+              <p className="mt-2 text-lg font-bold tracking-tight sm:text-xl">
+                One platform. Every step of your career journey.
+              </p>
+            </div>
+
+            <Link
+              to="/features"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-primary/75"
+            >
+              Discover the platform
+              <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
 
       </div>
-
     </section>
   );
 }

@@ -1,322 +1,593 @@
+
 const jobsData = [
   {
-    id: 1,
+    id: "job-google-001",
     company: "Google",
     role: "Frontend Developer",
+    listingType: "preview",
+    category: "Web Development",
+
     location: "Bengaluru",
-    salary: "₹18 LPA",
+    city: "Bengaluru",
+    state: "Karnataka",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "Fresher",
-    type: "Full Time",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["React", "JavaScript", "Tailwind CSS"],
+
     logo: "https://logo.clearbit.com/google.com",
     featured: true,
-    applyLink: "https://careers.google.com/",
+
+    applicationUrl: "https://www.google.com/about/careers/applications/",
+    sourceUrl: "https://www.google.com/about/careers/applications/",
+
     description:
-      "Google is looking for a passionate Frontend Developer to build scalable and user-friendly web applications using modern technologies.",
+      "Frontend development preview profile. This is an illustrative CareerSakha listing, not a confirmed current vacancy.",
+
     responsibilities: [
       "Develop responsive web applications",
-      "Collaborate with UI/UX designers",
-      "Write clean and maintainable code",
+      "Collaborate with UI and UX teams",
+      "Write maintainable frontend code",
     ],
+
     requirements: [
-      "Strong knowledge of React.js",
-      "JavaScript & ES6",
-      "Git & GitHub",
+      "React fundamentals",
+      "JavaScript and ES6",
+      "Git and GitHub",
     ],
-    benefits: [
-      "Health Insurance",
-      "Flexible Working Hours",
-      "Learning Budget",
-      "Remote Work Option",
-    ],
+
+    benefits: [],
+
+    eligibility: "Check the official job description for role-specific eligibility.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "Role availability, salary, work mode and eligibility have not been verified.",
   },
 
   {
-    id: 2,
+    id: "job-microsoft-002",
     company: "Microsoft",
     role: "MERN Stack Developer",
+    listingType: "preview",
+    category: "Software Development",
+
     location: "Hyderabad",
-    salary: "₹20 LPA",
+    city: "Hyderabad",
+    state: "Telangana",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "0-1 Years",
-    type: "Full Time",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["MongoDB", "Express", "React", "Node.js"],
+
     logo: "https://logo.clearbit.com/microsoft.com",
     featured: true,
-    applyLink: "https://careers.microsoft.com/",
+
+    applicationUrl: "https://careers.microsoft.com/",
+    sourceUrl: "https://careers.microsoft.com/",
+
     description:
-      "Join Microsoft to develop enterprise-grade MERN applications for global customers.",
+      "Full-stack development preview profile. This is not a confirmed Microsoft vacancy.",
+
     responsibilities: [
       "Build REST APIs",
-      "Develop React frontend",
-      "Optimize application performance",
+      "Develop frontend applications",
+      "Understand application performance",
     ],
+
     requirements: [
-      "MERN Stack Knowledge",
-      "Node.js & Express",
-      "MongoDB",
+      "MERN Stack fundamentals",
+      "Node.js and Express",
+      "MongoDB fundamentals",
     ],
-    benefits: [
-      "Medical Insurance",
-      "Annual Bonus",
-      "Hybrid Work",
-      "Free Learning Resources",
-    ],
+
+    benefits: [],
+
+    eligibility: "Check the official job description for current eligibility.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "No current vacancy, compensation or hiring criteria have been verified.",
   },
 
   {
-    id: 3,
+    id: "job-amazon-003",
     company: "Amazon",
     role: "Software Development Engineer",
+    listingType: "preview",
+    category: "Software Development",
+
     location: "Bengaluru",
-    salary: "₹24 LPA",
+    city: "Bengaluru",
+    state: "Karnataka",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "1-3 Years",
-    type: "Full Time",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["JavaScript", "Node.js", "AWS"],
+
     logo: "https://logo.clearbit.com/amazon.com",
     featured: true,
-    applyLink: "https://www.amazon.jobs/",
+
+    applicationUrl: "https://www.amazon.jobs/",
+    sourceUrl: "https://www.amazon.jobs/",
+
     description:
-      "Amazon is hiring engineers to build highly scalable cloud-based applications.",
+      "Software engineering preview profile for learning and career exploration. Not a confirmed opening.",
+
     responsibilities: [
-      "Develop scalable software",
-      "Write production-ready code",
-      "Participate in code reviews",
+      "Understand scalable software development",
+      "Write maintainable code",
+      "Learn code review practices",
     ],
+
     requirements: [
-      "JavaScript",
-      "AWS Basics",
-      "Problem Solving",
+      "Programming fundamentals",
+      "Cloud computing basics",
+      "Problem solving",
     ],
-    benefits: [
-      "Health Insurance",
-      "Stock Options",
-      "Paid Leaves",
-      "Career Growth",
-    ],
+
+    benefits: [],
+
+    eligibility: "Actual experience and qualification requirements depend on the official role.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "Current role, compensation and hiring process are not verified.",
   },
 
   {
-    id: 4,
+    id: "job-adobe-004",
     company: "Adobe",
     role: "React Developer",
+    listingType: "preview",
+    category: "Web Development",
+
     location: "Noida",
-    salary: "₹16 LPA",
+    city: "Noida",
+    state: "Uttar Pradesh",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "Fresher",
-    type: "Hybrid",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["React", "Redux", "TypeScript"],
+
     logo: "https://logo.clearbit.com/adobe.com",
     featured: false,
-    applyLink: "https://careers.adobe.com/",
+
+    applicationUrl: "https://careers.adobe.com/",
+    sourceUrl: "https://careers.adobe.com/",
+
     description:
-      "Adobe is looking for a React Developer to create engaging digital experiences.",
+      "React development preview profile. This is not a confirmed Adobe vacancy.",
+
     responsibilities: [
-      "Develop React components",
-      "Maintain UI consistency",
-      "Collaborate with backend team",
+      "Develop reusable React components",
+      "Understand UI consistency",
+      "Collaborate with development teams",
     ],
+
     requirements: [
-      "React",
-      "Redux",
-      "TypeScript Basics",
+      "React fundamentals",
+      "Redux basics",
+      "TypeScript fundamentals",
     ],
-    benefits: [
-      "Hybrid Work",
-      "Health Insurance",
-      "Annual Bonus",
-      "Training Programs",
-    ],
+
+    benefits: [],
+
+    eligibility: "Refer to the official job posting for eligibility.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "Role availability and work arrangement are not verified.",
   },
 
   {
-    id: 5,
+    id: "job-flipkart-005",
     company: "Flipkart",
     role: "Frontend Engineer",
+    listingType: "preview",
+    category: "Web Development",
+
     location: "Bengaluru",
-    salary: "₹15 LPA",
+    city: "Bengaluru",
+    state: "Karnataka",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "0-1 Years",
-    type: "Full Time",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["React", "HTML", "CSS"],
+
     logo: "https://logo.clearbit.com/flipkart.com",
     featured: false,
-    applyLink: "https://www.flipkartcareers.com/",
+
+    applicationUrl: "https://www.flipkartcareers.com/",
+    sourceUrl: "https://www.flipkartcareers.com/",
+
     description:
-      "Build fast and modern e-commerce interfaces for millions of users.",
+      "Frontend engineering preview profile for student preparation. Not a confirmed job opening.",
+
     responsibilities: [
       "Create reusable UI components",
-      "Improve website performance",
-      "Fix frontend bugs",
+      "Understand website performance",
+      "Practice frontend debugging",
     ],
+
     requirements: [
       "React",
       "HTML",
       "CSS",
     ],
-    benefits: [
-      "Health Insurance",
-      "Flexible Hours",
-      "Performance Bonus",
-      "Learning Sessions",
-    ],
+
+    benefits: [],
+
+    eligibility: "Check the official vacancy for exact eligibility.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "Current opening, compensation and work mode are not verified.",
   },
 
   {
-    id: 6,
+    id: "job-infosys-006",
     company: "Infosys",
     role: "Web Developer",
+    listingType: "preview",
+    category: "Web Development",
+
     location: "Pune",
-    salary: "₹7 LPA",
+    city: "Pune",
+    state: "Maharashtra",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "Fresher",
-    type: "Full Time",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["JavaScript", "React", "Node.js"],
+
     logo: "https://logo.clearbit.com/infosys.com",
     featured: false,
-    applyLink: "https://career.infosys.com/",
+
+    applicationUrl: "https://career.infosys.com/",
+    sourceUrl: "https://career.infosys.com/",
+
     description:
-      "Infosys is hiring Web Developers to work on enterprise web applications.",
+      "Web development preview profile. This record does not represent a confirmed Infosys vacancy.",
+
     responsibilities: [
-      "Develop web applications",
-      "Debug software issues",
-      "Write optimized code",
+      "Understand web application development",
+      "Practice debugging",
+      "Write maintainable code",
     ],
+
     requirements: [
-      "HTML",
-      "CSS",
+      "HTML and CSS",
       "JavaScript",
+      "React fundamentals",
     ],
-    benefits: [
-      "Medical Insurance",
-      "Paid Leaves",
-      "Training Programs",
-      "Certification Support",
-    ],
+
+    benefits: [],
+
+    eligibility: "Refer to the current official job posting.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "Current hiring status and salary have not been verified.",
   },
 
   {
-    id: 7,
+    id: "job-tcs-007",
     company: "TCS",
     role: "MERN Developer",
+    listingType: "preview",
+    category: "Software Development",
+
     location: "Noida",
-    salary: "₹6.5 LPA",
+    city: "Noida",
+    state: "Uttar Pradesh",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "Fresher",
-    type: "Full Time",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["MongoDB", "Express", "React", "Node.js"],
+
     logo: "https://logo.clearbit.com/tcs.com",
     featured: false,
-    applyLink: "https://www.tcs.com/careers",
+
+    applicationUrl: "https://www.tcs.com/careers",
+    sourceUrl: "https://www.tcs.com/careers",
+
     description:
-      "Join TCS to develop scalable full-stack web applications using MERN.",
+      "MERN stack development preview profile. This is not a confirmed TCS vacancy.",
+
     responsibilities: [
-      "Develop APIs",
+      "Understand API development",
       "Integrate frontend and backend",
-      "Write clean code",
+      "Practice clean coding",
     ],
+
     requirements: [
-      "React",
+      "React fundamentals",
       "Node.js",
       "MongoDB",
     ],
-    benefits: [
-      "Medical Insurance",
-      "Flexible Hours",
-      "Career Growth",
-      "Training",
-    ],
+
+    benefits: [],
+
+    eligibility: "Check the official recruitment notification for eligibility.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "Current job availability and recruitment criteria are not verified.",
   },
 
   {
-    id: 8,
+    id: "job-accenture-008",
     company: "Accenture",
     role: "Frontend Engineer",
+    listingType: "preview",
+    category: "Web Development",
+
     location: "Hyderabad",
-    salary: "₹8 LPA",
+    city: "Hyderabad",
+    state: "Telangana",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "0-1 Years",
-    type: "Hybrid",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["React", "JavaScript", "Tailwind CSS"],
+
     logo: "https://logo.clearbit.com/accenture.com",
     featured: false,
-    applyLink: "https://www.accenture.com/in-en/careers",
+
+    applicationUrl: "https://www.accenture.com/in-en/careers",
+    sourceUrl: "https://www.accenture.com/in-en/careers",
+
     description:
-      "Accenture is hiring Frontend Engineers for modern web solutions.",
+      "Frontend development preview profile. No current Accenture vacancy is confirmed by this record.",
+
     responsibilities: [
-      "Build React interfaces",
-      "Optimize UI performance",
-      "Collaborate with teams",
+      "Build frontend interfaces",
+      "Understand UI performance",
+      "Collaborate with development teams",
     ],
+
     requirements: [
       "React",
       "Tailwind CSS",
       "JavaScript",
     ],
-    benefits: [
-      "Hybrid Work",
-      "Insurance",
-      "Training",
-      "Annual Bonus",
-    ],
+
+    benefits: [],
+
+    eligibility: "Verify requirements in the official vacancy.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "Compensation, role availability and work mode are not verified.",
   },
 
   {
-    id: 9,
+    id: "job-oracle-009",
     company: "Oracle",
     role: "Full Stack Developer",
+    listingType: "preview",
+    category: "Software Development",
+
     location: "Bengaluru",
-    salary: "₹14 LPA",
+    city: "Bengaluru",
+    state: "Karnataka",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "1-3 Years",
-    type: "Full Time",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["React", "Node.js", "MongoDB"],
+
     logo: "https://logo.clearbit.com/oracle.com",
     featured: false,
-    applyLink: "https://www.oracle.com/careers/",
+
+    applicationUrl: "https://careers.oracle.com/",
+    sourceUrl: "https://careers.oracle.com/",
+
     description:
-      "Oracle is hiring Full Stack Developers for cloud-based enterprise software.",
+      "Full-stack engineering preview profile for student career exploration. Not a confirmed opening.",
+
     responsibilities: [
       "Develop full-stack applications",
-      "Maintain databases",
-      "Deploy web applications",
+      "Understand database management",
+      "Learn deployment processes",
     ],
+
     requirements: [
       "React",
       "Node.js",
-      "MongoDB",
+      "Database fundamentals",
     ],
-    benefits: [
-      "Health Insurance",
-      "Paid Vacation",
-      "Annual Bonus",
-      "Learning Budget",
-    ],
+
+    benefits: [],
+
+    eligibility: "Refer to the official Oracle job posting.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "Current vacancy and compensation details are not verified.",
   },
 
   {
-    id: 10,
+    id: "job-deloitte-010",
     company: "Deloitte",
     role: "Associate Software Engineer",
+    listingType: "preview",
+    category: "Software Development",
+
     location: "Hyderabad",
-    salary: "₹9 LPA",
+    city: "Hyderabad",
+    state: "Telangana",
+    country: "India",
+    coordinates: null,
+    scope: "all-india",
+
+    salary: "Not disclosed",
+    salaryMin: null,
+    salaryMax: null,
+    currency: "INR",
+
     experience: "Fresher",
-    type: "Full Time",
+    type: "Full-time",
+    workMode: "unspecified",
+
     skills: ["JavaScript", "React", "Git"],
+
     logo: "https://logo.clearbit.com/deloitte.com",
     featured: false,
-    applyLink: "https://www2.deloitte.com/careers",
+
+    applicationUrl: "https://www.deloitte.com/global/en/careers.html",
+    sourceUrl: "https://www.deloitte.com/global/en/careers.html",
+
     description:
-      "Deloitte is looking for Associate Software Engineers to build enterprise software solutions.",
+      "Software engineering preview profile. This record does not confirm an active Deloitte vacancy.",
+
     responsibilities: [
-      "Develop business applications",
-      "Write efficient code",
-      "Participate in Agile development",
+      "Understand business application development",
+      "Practice efficient coding",
+      "Learn Agile development workflows",
     ],
+
     requirements: [
       "JavaScript",
       "React",
       "Git",
     ],
-    benefits: [
-      "Health Insurance",
-      "Flexible Hours",
-      "Certification Support",
-      "Career Growth",
-    ],
+
+    benefits: [],
+
+    eligibility: "Check the current official vacancy for exact eligibility.",
+
+    deadline: null,
+    verificationStatus: "pending",
+    lastVerifiedAt: null,
+
+    sourceType: "official-careers-portal",
+    verificationNote:
+      "Current recruitment, salary and employment conditions are not verified.",
   },
 ];
 

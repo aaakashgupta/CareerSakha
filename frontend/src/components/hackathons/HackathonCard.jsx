@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 
 import {
   MapPin,
@@ -7,6 +8,10 @@ import {
   CalendarDays,
   Heart,
   ExternalLink,
+  ShieldCheck,
+  AlertCircle,
+  Building2,
+  Info,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -18,149 +23,218 @@ import {
 
 import HackathonDetailsDialog from "./HackathonDetailsDialog";
 
+const STORAGE_KEY = "savedHackathons";
+
+const getSavedHackathons = () => {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+};
+
+const getInitials = (company, initials) => {
+  if (initials) return initials;
+
+  if (!company) return "H";
+
+  return company
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+};
+
+const getEventStatus = (hackathon) => {
+  const status = String(
+    hackathon.verificationStatus || ""
+  ).toLowerCase();
+
+  if (status === "expired") return "expired";
+
+  if (status !== "verified") return "pending";
+
+  const deadline = hackathon.deadline || hackathon.endDate;
+
+  if (deadline) {
+    const deadlineDate = new Date(deadline);
+
+    if (!Number.isNaN(deadlineDate.getTime())) {
+      deadlineDate.setHours(23, 59, 59, 999);
+
+      if (deadlineDate < new Date()) {
+        return "expired";
+      }
+    }
+  }
+
+  return "verified";
+};
+
+const formatDate = (date) => {
+  if (!date) return null;
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) return date;
+
+  return parsedDate.toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
 const HackathonCard = ({ hackathon }) => {
   const [open, setOpen] = useState(false);
 
-  // ==========================================
-  // CHECK SAVED STATUS
-  // ==========================================
+  const [saved, setSaved] = useState(() =>
+    getSavedHackathons().some(
+      (item) => String(item.id) === String(hackathon.id)
+    )
+  );
 
-  const [saved, setSaved] = useState(() => {
-    try {
-      const savedHackathons = JSON.parse(
-        localStorage.getItem("savedHackathons") || "[]"
+  const [logoError, setLogoError] = useState(false);
+
+  useEffect(() => {
+    setLogoError(false);
+  }, [hackathon.logo]);
+
+  useEffect(() => {
+    const syncSaved = () => {
+      setSaved(
+        getSavedHackathons().some(
+          (item) => String(item.id) === String(hackathon.id)
+        )
       );
+    };
 
-      return savedHackathons.some(
-        (item) => item.id === hackathon.id
-      );
-    } catch {
-      return false;
-    }
-  });
+    window.addEventListener("savedHackathonsUpdated", syncSaved);
+    window.addEventListener("storage", syncSaved);
 
-  // ==========================================
-  // SAVE / UNSAVE HACKATHON
-  // ==========================================
+    return () => {
+      window.removeEventListener("savedHackathonsUpdated", syncSaved);
+      window.removeEventListener("storage", syncSaved);
+    };
+  }, [hackathon.id]);
 
   const handleSaveHackathon = (event) => {
-    event.stopPropagation();
+    event?.stopPropagation();
+
+    const savedHackathons = getSavedHackathons();
+
+    const alreadySaved = savedHackathons.some(
+      (item) => String(item.id) === String(hackathon.id)
+    );
+
+    const updatedHackathons = alreadySaved
+      ? savedHackathons.filter(
+          (item) => String(item.id) !== String(hackathon.id)
+        )
+      : [...savedHackathons, hackathon];
 
     try {
-      const savedHackathons = JSON.parse(
-        localStorage.getItem("savedHackathons") || "[]"
-      );
-
-      let updatedHackathons;
-
-      if (saved) {
-        // REMOVE
-        updatedHackathons =
-          savedHackathons.filter(
-            (item) => item.id !== hackathon.id
-          );
-
-        setSaved(false);
-      } else {
-        // ADD
-        const alreadySaved =
-          savedHackathons.some(
-            (item) => item.id === hackathon.id
-          );
-
-        updatedHackathons = alreadySaved
-          ? savedHackathons
-          : [...savedHackathons, hackathon];
-
-        setSaved(true);
-      }
-
       localStorage.setItem(
-        "savedHackathons",
+        STORAGE_KEY,
         JSON.stringify(updatedHackathons)
       );
 
-      // Notify SavedHackathons
-      window.dispatchEvent(
-        new Event("savedHackathonsUpdated")
-      );
+      setSaved(!alreadySaved);
+
+      window.dispatchEvent(new Event("savedHackathonsUpdated"));
     } catch (error) {
-      console.error(
-        "Error saving hackathon:",
-        error
-      );
+      console.error("Error saving hackathon:", error);
     }
   };
 
+  const eventStatus = getEventStatus(hackathon);
+
+  const statusConfig = {
+    verified: {
+      label: "Verified",
+      icon: ShieldCheck,
+      className:
+        "border-green-200 bg-green-50 text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-400",
+    },
+
+    pending: {
+      label: "Verification Pending",
+      icon: AlertCircle,
+      className:
+        "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-400",
+    },
+
+    expired: {
+      label: "Registration Closed",
+      icon: AlertCircle,
+      className:
+        "border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-400",
+    },
+  };
+
+  const StatusIcon = statusConfig[eventStatus].icon;
+
+  const canRegister =
+    eventStatus === "verified" &&
+    Boolean(hackathon.registerLink);
+
+  const initials = getInitials(
+    hackathon.company,
+    hackathon.initials
+  );
+
   return (
     <>
-      {/* ==========================================
-          HACKATHON CARD
-      ========================================== */}
-
       <Card
         onClick={() => setOpen(true)}
-        className="group cursor-pointer rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl"
+        className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
       >
-        <CardContent className="p-6">
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary/70 via-violet-500/70 to-primary/30 opacity-0 transition-opacity group-hover:opacity-100" />
 
-          {/* ========================================
-              HEADER
-          ======================================== */}
+        <CardContent className="flex h-full flex-1 flex-col p-5 sm:p-6">
 
-          <div className="flex items-start justify-between gap-4">
+          {/* COMPANY AND TITLE */}
 
-            <div className="flex min-w-0 items-center gap-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
 
-              {/* COMPANY LOGO */}
-
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white">
-
-                <img
-                  src={hackathon.logo}
-                  alt={`${hackathon.company} logo`}
-                  onError={(event) => {
-                    event.currentTarget.style.display =
-                      "none";
-                  }}
-                  className="h-full w-full object-contain p-2"
-                />
-
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-white shadow-sm">
+                {!logoError && hackathon.logo ? (
+                  <img
+                    src={hackathon.logo}
+                    alt={`${hackathon.company || "Company"} logo`}
+                    loading="lazy"
+                    onError={() => setLogoError(true)}
+                    className="h-full w-full object-contain p-2"
+                  />
+                ) : (
+                  <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/10 to-violet-500/10 text-lg font-extrabold tracking-tight text-primary">
+                    {initials}
+                  </span>
+                )}
               </div>
 
-
-              {/* HACKATHON INFO */}
-
               <div className="min-w-0">
-
-                <h2 className="line-clamp-2 text-lg font-bold">
+                <h2 className="line-clamp-2 text-lg font-bold transition-colors group-hover:text-primary">
                   {hackathon.title}
                 </h2>
 
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {hackathon.company}
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <Building2 size={14} />
+                  {hackathon.company || "Organizer not announced"}
                 </p>
-
               </div>
-
             </div>
-
-
-            {/* ======================================
-                SAVE BUTTON
-            ====================================== */}
 
             <Button
               type="button"
               variant="ghost"
               size="icon"
               onClick={handleSaveHackathon}
-              className="shrink-0 hover:bg-red-50"
-              aria-label={
-                saved
-                  ? "Remove saved hackathon"
-                  : "Save hackathon"
-              }
+              className="shrink-0 rounded-full hover:bg-red-50 dark:hover:bg-red-950/30"
+              aria-label={saved ? "Remove saved hackathon" : "Save hackathon"}
             >
               <Heart
                 className={`h-5 w-5 transition-colors ${
@@ -170,173 +244,195 @@ const HackathonCard = ({ hackathon }) => {
                 }`}
               />
             </Button>
-
           </div>
 
+          {/* STATUS */}
 
-          {/* ==========================================
-              FEATURED
-          ========================================== */}
-
-          {hackathon.featured && (
-            <div className="mt-4">
-              <Badge>
-                ⭐ Featured Hackathon
+          <div className="mt-4 flex flex-wrap gap-2">
+            {hackathon.featured && (
+              <Badge className="border border-primary/20 bg-primary/10 text-primary hover:bg-primary/10">
+                ⭐ Featured
               </Badge>
+            )}
+
+            <Badge
+              variant="outline"
+              className={statusConfig[eventStatus].className}
+            >
+              <StatusIcon size={13} className="mr-1" />
+              {statusConfig[eventStatus].label}
+            </Badge>
+
+            {hackathon.listingType === "preview" && (
+              <Badge variant="secondary">
+                Preview Listing
+              </Badge>
+            )}
+          </div>
+
+          {/* EVENT INFORMATION */}
+
+          <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 text-sm">
+
+            <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
+              <MapPin size={16} className="shrink-0 text-primary" />
+              <span className="truncate">
+                {hackathon.location || "Not announced"}
+              </span>
             </div>
-          )}
 
-
-          {/* ==========================================
-              HACKATHON DETAILS
-          ========================================== */}
-
-          <div className="mt-5 flex flex-wrap gap-4 text-sm text-muted-foreground">
-
-            {/* Location */}
-
-            <div className="flex items-center gap-1">
-              <MapPin size={16} />
-              <span>{hackathon.location}</span>
+            <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
+              <Trophy size={16} className="shrink-0 text-primary" />
+              <span className="truncate">
+                {hackathon.prize || "Not verified"}
+              </span>
             </div>
 
-
-            {/* Prize */}
-
-            <div className="flex items-center gap-1">
-              <Trophy size={16} />
-              <span>{hackathon.prize}</span>
+            <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
+              <Clock3 size={16} className="shrink-0 text-primary" />
+              <span className="truncate">
+                {hackathon.duration || "Not announced"}
+              </span>
             </div>
 
-
-            {/* Duration */}
-
-            <div className="flex items-center gap-1">
-              <Clock3 size={16} />
-              <span>{hackathon.duration}</span>
+            <div className="flex min-w-0 items-center gap-2 text-muted-foreground">
+              <CalendarDays size={16} className="shrink-0 text-primary" />
+              <span className="truncate">
+                {formatDate(hackathon.deadline) || "Deadline not announced"}
+              </span>
             </div>
 
           </div>
 
+          {/* MODE */}
 
-          {/* ==========================================
-              MODE
-          ========================================== */}
-
-          <div className="mt-4">
+          <div className="mt-4 flex flex-wrap gap-2">
             <Badge variant="secondary">
-              {hackathon.mode}
+              {hackathon.mode || "Mode not announced"}
             </Badge>
           </div>
 
+          {/* SKILLS */}
 
-          {/* ==========================================
-              DATE
-          ========================================== */}
+          {hackathon.skills?.length > 0 && (
+            <div className="mt-5">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Relevant Skills
+              </p>
 
-          <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="flex flex-wrap gap-2">
+                {hackathon.skills.slice(0, 4).map((skill, index) => (
+                  <Badge
+                    key={`${skill}-${index}`}
+                    variant="secondary"
+                    className="font-normal"
+                  >
+                    {skill}
+                  </Badge>
+                ))}
 
-            <CalendarDays size={16} />
+                {hackathon.skills.length > 4 && (
+                  <Badge variant="outline">
+                    +{hackathon.skills.length - 4} more
+                  </Badge>
+                )}
+              </div>
+            </div>
+          )}
 
-            <span>
-              {hackathon.startDate}
-              {" → "}
-              {hackathon.endDate}
-            </span>
+          {/* DESCRIPTION */}
 
-          </div>
-
-
-          {/* ==========================================
-              SKILLS
-          ========================================== */}
-
-          <div className="mt-5 flex flex-wrap gap-2">
-
-            {hackathon.skills?.map(
-              (skill, index) => (
-                <Badge
-                  key={`${skill}-${index}`}
-                  variant="secondary"
-                >
-                  {skill}
-                </Badge>
-              )
-            )}
-
-          </div>
-
-
-          {/* ==========================================
-              DESCRIPTION
-          ========================================== */}
-
-          <p className="mt-5 line-clamp-2 text-sm leading-6 text-muted-foreground">
-            {hackathon.description}
+          <p className="mt-5 line-clamp-3 text-sm leading-6 text-muted-foreground">
+            {hackathon.description ||
+              "Event information will be updated after official verification."}
           </p>
 
+          {/* VERIFICATION INFORMATION */}
 
-          {/* ==========================================
-              ACTION BUTTONS
-          ========================================== */}
+          <div className="mt-4 rounded-xl border bg-muted/30 p-3">
+            <div className="flex items-start gap-2">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
 
-          <div className="mt-6 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold">
+                  Opportunity Information
+                </p>
 
-            {/* SAVE */}
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  {eventStatus === "verified"
+                    ? "Event details have been verified. Check the official source for the latest information."
+                    : eventStatus === "expired"
+                    ? "This event is marked closed or expired."
+                    : "Current event availability and registration details are awaiting official verification."}
+                </p>
 
-            <Button
-              type="button"
-              variant={
-                saved ? "default" : "outline"
-              }
-              onClick={handleSaveHackathon}
-            >
-              <Heart
-                className={`mr-2 h-4 w-4 ${
-                  saved ? "fill-current" : ""
-                }`}
-              />
+                {hackathon.lastVerifiedAt && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Last verified: {formatDate(hackathon.lastVerifiedAt)}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
 
-              {saved ? "Saved" : "Save"}
+          {/* ACTIONS */}
 
-            </Button>
+          <div className="mt-auto pt-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
 
-
-            {/* REGISTER */}
-
-            <Button
-              asChild
-              onClick={(event) =>
-                event.stopPropagation()
-              }
-            >
-              <a
-                href={hackathon.registerLink}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Button
+                type="button"
+                variant={saved ? "default" : "outline"}
+                onClick={handleSaveHackathon}
+                className="rounded-xl"
               >
-                Register Now
+                <Heart
+                  className={`mr-2 h-4 w-4 ${
+                    saved ? "fill-current" : ""
+                  }`}
+                />
+                {saved ? "Saved" : "Save"}
+              </Button>
 
-                <ExternalLink className="ml-2 h-4 w-4" />
-              </a>
-            </Button>
-
+              {canRegister ? (
+                <Button
+                  asChild
+                  className="rounded-xl"
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <a
+                    href={hackathon.registerLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Register Now
+                    <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="rounded-xl"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setOpen(true);
+                  }}
+                >
+                  View Details
+                </Button>
+              )}
+            </div>
           </div>
 
         </CardContent>
       </Card>
-
-
-      {/* ==========================================
-          DETAILS DIALOG
-      ========================================== */}
 
       <HackathonDetailsDialog
         open={open}
         onOpenChange={setOpen}
         hackathon={hackathon}
       />
-
     </>
   );
 };

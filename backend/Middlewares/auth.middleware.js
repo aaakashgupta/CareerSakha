@@ -1,27 +1,56 @@
+
 import User from "../models/user.model.js";
 import jwt from "jsonwebtoken";
+
 export const authMiddleware = async (req, res, next) => {
   try {
-    let token;
-    console.log("auth middleware started...");
+    console.log("Auth middleware started...");
 
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith("Bearer")
-    ) {
-      // Bearer sadahsgop
-      token = req.headers.authorization.substring(7);
+    const authHeader = req.headers.authorization;
 
-      const payload = await jwt.verify(token, process.env.JWT_SECRET);
-      const user = await User.findOne({ _id: payload.id }).populate("role");
-      console.log(user);
-      req.user = user;
-      next();
-    } else {
-      return res.status(401).json({ message: "Unauthorized" });
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({
+        message: "Authorization token missing",
+      });
     }
-  } catch (err) {
-    console.log(err);
-    return res.status(401).json({ message: "Unauthorized" });
+
+    const token = authHeader.split(" ")[1];
+
+    if (!token) {
+      return res.status(401).json({
+        message: "Token missing",
+      });
+    }
+
+    if (!process.env.JWT_SECRET) {
+      console.log("JWT_SECRET is missing in environment variables");
+
+      return res.status(500).json({
+        message: "Server JWT configuration error",
+      });
+    }
+
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+
+    const user = await User.findById(payload.id).populate("role");
+
+    if (!user) {
+      return res.status(401).json({
+        message: "User not found",
+      });
+    }
+
+    req.user = user;
+
+    console.log("Authenticated user:", user.email);
+
+    next();
+
+  } catch (error) {
+    console.log("Auth Error:", error.message);
+
+    return res.status(401).json({
+      message: "Invalid or expired token",
+    });
   }
 };

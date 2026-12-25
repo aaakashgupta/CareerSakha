@@ -1,169 +1,231 @@
+
 import User from "../models/user.model.js";
 
-// Update profile details (Name/Email)
-export const updateProfile = async (req, resp) => {
-  try {
-    const { name, email } = req.body;
-    const userId = req.user._id;
+const PROFILE_FIELDS = [
+  "name",
+  "phone",
+  "bio",
+  "location",
+  "headline",
+  "dateOfBirth",
+  "education",
+  "skills",
+  "experience",
+  "projects",
+  "certifications",
+  "careerGoals",
+  "preferredJobRole",
+  "socialLinks",
+];
 
-    const user = await User.findById(userId);
+const formatUser = (user) => ({
+  id: user._id,
+  name: user.name,
+  email: user.email,
+  role: user.role?.name || user.role,
+  profilePhoto: user.profilePhoto,
+  avatar: user.profilePhoto,
+  phone: user.phone,
+  bio: user.bio,
+  location: user.location,
+  headline: user.headline,
+  dateOfBirth: user.dateOfBirth,
+  education: user.education,
+  skills: user.skills,
+  experience: user.experience,
+  projects: user.projects,
+  certifications: user.certifications,
+  careerGoals: user.careerGoals,
+  preferredJobRole: user.preferredJobRole,
+  socialLinks: user.socialLinks,
+  status: user.status,
+  createdAt: user.createdAt,
+  updatedAt: user.updatedAt,
+});
+
+// GET PROFILE
+export const getProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).populate("role");
+
     if (!user) {
-      return resp.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    if (email && email !== user.email) {
-      const emailExists = await User.findOne({ email });
-      if (emailExists) {
-        return resp.status(409).json({ message: "Email is already in use by another account" });
+    return res.status(200).json({
+      status: "success",
+      data: { user: formatUser(user) },
+    });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
+
+// UPDATE PROFILE
+export const updateProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    if (req.body.email) {
+      const email = req.body.email.toLowerCase().trim();
+
+      const exists = await User.findOne({
+        email,
+        _id: { $ne: user._id },
+      });
+
+      if (exists) {
+        return res.status(409).json({
+          message: "Email already in use",
+        });
       }
+
       user.email = email;
     }
 
-    if (name) user.name = name;
+    PROFILE_FIELDS.forEach((field) => {
+      if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+        user.set(field, req.body[field]);
+      }
+    });
 
     await user.save();
 
-    return resp.status(200).json({
+    const updatedUser = await User.findById(user._id).populate("role");
+
+    return res.status(200).json({
       status: "success",
       message: "Profile updated successfully",
-      data: {
-        user: {
-          id: user._id,
-          name: user.name,
-          email: user.email,
-          role: req.user.role.name,
-          profilePhoto: user.profilePhoto,
-          avatar: user.profilePhoto, // for frontend compatibility
-        },
-      },
+      data: { user: formatUser(updatedUser) },
     });
   } catch (error) {
-    console.log(error);
-    return resp.status(500).json({
-      message: "Something went wrong",
-      error: error.message,
-    });
+    return res.status(500).json({ message: error.message });
   }
 };
 
-// Update profile avatar image
-export const updateAvatar = async (req, resp) => {
+// UPDATE AVATAR
+export const updateAvatar = async (req, res) => {
   try {
     if (!req.file) {
-      return resp.status(400).json({ message: "Please upload a file" });
+      return res.status(400).json({
+        message: "Please upload a file",
+      });
     }
 
-    const userId = req.user._id;
-    const avatarUrl = `/uploads/avatars/${req.file.filename}`;
-
     const user = await User.findByIdAndUpdate(
-      userId,
-      { profilePhoto: avatarUrl },
+      req.user._id,
+      { profilePhoto: `/uploads/avatars/${req.file.filename}` },
       { new: true, runValidators: true }
-    );
+    ).populate("role");
 
-    return resp.status(200).json({
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    return res.status(200).json({
       status: "success",
       message: "Avatar uploaded successfully",
-      data: {
-        profilePhoto: user.profilePhoto,
-        avatar: user.profilePhoto, // for frontend compatibility
-      },
+      data: { user: formatUser(user) },
     });
   } catch (error) {
-    console.log(error);
-    return resp.status(500).json({
-      message: "Something went wrong",
-      error: error.message,
-    });
+    return res.status(500).json({ message: error.message });
   }
 };
 
-// Update password
-export const updatePassword = async (req, resp) => {
+// UPDATE PASSWORD
+export const updatePassword = async (req, res) => {
   try {
     const { oldPassword, newPassword } = req.body;
-    const userId = req.user._id;
 
-    const user = await User.findById(userId);
+    if (!oldPassword || !newPassword || newPassword.length < 8) {
+      return res.status(400).json({
+        message: "New password must be at least 8 characters",
+      });
+    }
+
+    const user = await User.findById(req.user._id);
+
     if (!user) {
-      return resp.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    // Verify current password
     const isMatch = await user.comparePassword(oldPassword);
+
     if (!isMatch) {
-      return resp.status(401).json({ message: "Invalid old password" });
+      return res.status(401).json({
+        message: "Invalid old password",
+      });
     }
 
-    // Hash and save new password
     user.password = newPassword;
     await user.save();
 
-    return resp.status(200).json({
+    return res.status(200).json({
       status: "success",
       message: "Password updated successfully",
     });
   } catch (error) {
-    console.log(error);
-    return resp.status(500).json({
-      message: "Something went wrong",
-      error: error.message,
-    });
+    return res.status(500).json({ message: error.message });
   }
 };
 
-// ADMIN: Get all users with roles
-export const getAllUser = async (req, resp) => {
+// ADMIN: GET ALL USERS
+export const getAllUser = async (req, res) => {
   try {
-    const users = await User.find().populate("role");
-    return resp.status(200).json({
+    const users = await User.find()
+      .select("-password")
+      .populate("role");
+
+    return res.status(200).json({
       status: "success",
       results: users.length,
-      data: {
-        users,
-      },
+      data: { users },
     });
   } catch (error) {
-    console.log(error);
-    return resp.status(500).json({
-      message: "Something went wrong",
-      error: error.message,
-    });
+    return res.status(500).json({ message: error.message });
   }
 };
 
-// ADMIN: Update user status
-export const updateUserStatus = async (req, resp) => {
+// ADMIN: UPDATE USER STATUS
+export const updateUserStatus = async (req, res) => {
   try {
     const { userId } = req.params;
     const { status } = req.body;
 
     if (!["active", "inactive", "suspended"].includes(status)) {
-      return resp.status(400).json({ message: "Invalid status value" });
+      return res.status(400).json({
+        message: "Invalid status value",
+      });
     }
 
     if (userId === req.user._id.toString()) {
-      return resp.status(400).json({ message: "You cannot change your own account status" });
+      return res.status(400).json({
+        message: "You cannot change your own account status",
+      });
     }
 
-    const user = await User.findByIdAndUpdate(userId, { status }, { new: true, runValidators: true });
+    const user = await User.findByIdAndUpdate(
+      userId,
+      { status },
+      { new: true, runValidators: true }
+    )
+      .select("-password")
+      .populate("role");
+
     if (!user) {
-      return resp.status(404).json({ message: "User not found" });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    return resp.status(200).json({
+    return res.status(200).json({
       status: "success",
       message: `User status changed to ${status}`,
-      data: {
-        user,
-      },
+      data: { user },
     });
   } catch (error) {
-    console.log(error);
-    return resp.status(500).json({
-      message: "Something went wrong",
-      error: error.message,
-    });
+    return res.status(500).json({ message: error.message });
   }
 };
